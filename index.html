@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.39 — Personal Budget</title>
+<title>UAF 1.1.40 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -328,10 +328,11 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
 @media(max-width:380px){#creditCardsCard{padding:15px}#creditCardStack .credit-face{inset:15px 10px auto}#creditCardStack .credit-brand.mastercard{font-size:12px}#creditCardStack .credit-circles{width:23px;margin-right:3px}#creditCardStack .credit-limit strong{font-size:17px}#creditCardStack .credit-limit strong.long-limit{font-size:13px}}
 
 /* Profile initial and light-mode contrast */
+.topline{position:relative}
 .topline .header-actions{display:flex;align-items:center;gap:8px;flex:none}
 #headerProfileInitial{width:var(--uaf-header-size);height:var(--uaf-header-size);flex:none;border:3px solid #059669;border-radius:50%;background:#000;color:#059669;font-size:21px;font-weight:750;padding:0;display:grid;place-items:center;line-height:1}
 .light-theme #headerProfileInitial{background:#ecfdf5;color:#065f46}
-#headerYearCode{color:#fff;font-size:21px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+#headerYearCode{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:21px;font-weight:400;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .light-theme #headerYearCode{color:var(--text)}
 #headerYearCode[hidden]{display:none!important}
 #scenarioYearCodeForm{margin-top:14px}
@@ -426,7 +427,7 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
     <path d="M101.568652 325 A200 200 0 0 0 500 300 V200 A100 100 0 0 1 696.824584 175 H798.431348 A200 200 0 0 0 400 200 V300 A100 100 0 0 1 203.175416 325 Z"/>
   </g>
   <path fill="#059669" style="fill:var(--uaf-secondary,#059669)" d="M700 200 H900 V225 H800 V275 H900 V300 H800 V500 H700 Z"/>
-</svg><div class="header-actions"><span id="headerYearCode" aria-label="Active budget year code" hidden></span><button class="avatar" id="topAddBtn" type="button" aria-label="Switch to light theme" aria-pressed="false" style="background:var(--blue);border:0;color:#fff;font-size:25px;font-weight:300;display:flex;align-items:center;justify-content:center;line-height:1;padding:0">◐</button><button type="button" id="headerProfileInitial" aria-label="Open profile">U</button></div></div>
+</svg><span id="headerYearCode" aria-label="Active budget year code" hidden></span><div class="header-actions"><button class="avatar" id="topAddBtn" type="button" aria-label="Switch to light theme" aria-pressed="false" style="background:var(--blue);border:0;color:#fff;font-size:25px;font-weight:300;display:flex;align-items:center;justify-content:center;line-height:1;padding:0">◐</button><button type="button" id="headerProfileInitial" aria-label="Open profile">U</button></div></div>
   <section class="view active" id="homeView">
     <section class="balance-card">
       <div class="eyebrow">Money left over</div><div style="color:#e3edff;font-size:13px;font-weight:700;line-height:1.4;margin-bottom:10px">Surplus (After expenses &amp; savings)</div><div class="balance" id="balance">$0.00</div>
@@ -575,7 +576,7 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.39</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.40</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
