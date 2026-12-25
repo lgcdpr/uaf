@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.42 — Personal Budget</title>
+<title>UAF 1.1.43 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -426,12 +426,12 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 @media(max-width:360px){#yoyGrowthCard .growth-compare-table th,#yoyGrowthCard .growth-compare-table td{font-size:10px;padding:9px 2px}}
 </style>
 <style>
-/* UAF 1.1.42: Savings period selector follows the existing shared period. */
+/* UAF 1.1.43: Savings period selector follows the existing shared period. */
 #savingsView .period-tabs button{white-space:nowrap}
 #savingsView .period-tabs button.active{background:#087658;border-color:#087658;box-shadow:0 7px 15px #08765833}
 </style>
 <style>
-/* UAF 1.1.42: compact local financial tools and neutral, readable ratings. */
+/* UAF 1.1.43: compact local financial tools and neutral, readable ratings. */
 .health-block{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
 .health-status{font-size:13px;font-weight:750;margin:9px 0 4px;line-height:1.4;overflow-wrap:anywhere}
 .health-note{font-size:11px;line-height:1.45;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
@@ -452,6 +452,15 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 .goal-row{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.goal-head,.goal-amounts{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.goal-head strong{min-width:0;overflow-wrap:anywhere;font-size:14px}.goal-head span{flex:none;font-size:13px;font-weight:750;color:var(--text)}.goal-progress{margin:7px 0}.goal-amounts{font-size:12px;color:var(--muted);flex-wrap:wrap}.goal-buttons{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
 #goalEditor{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}#goalEditor h3{font-size:14px;margin:0 0 12px}#goalColor{height:44px;padding:3px;max-width:96px}.wealth-actions{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
 @media(max-width:360px){.wealth-heading{flex-wrap:wrap}.wealth-values strong{font-size:14px}}
+</style>
+<style>
+/* UAF 1.1.43: Savings Rate in the existing Net Worth dashboard. */
+.net-worth-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
+.net-worth-heading h2{min-width:0}
+.net-worth-rate{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;min-width:0}
+.net-worth-rate-label,.net-worth-rate small{font-size:11px;line-height:1.25;color:var(--muted)}
+#netWorthSavingsRate{font-size:22px;font-weight:800;line-height:1.12;color:#34d399;letter-spacing:-.4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.light-theme #netWorthSavingsRate{color:#087c60}
 </style>
 </head>
 <body>
@@ -537,11 +546,11 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
   </section>
   <section class="view" id="savingsView">
     <section class="card" id="netWorthCard" aria-labelledby="netWorthTitle">
-      <h2 id="netWorthTitle">Net Worth</h2><div id="netWorthTotal" class="wealth-total" aria-live="polite">—</div>
+      <div class="net-worth-heading"><h2 id="netWorthTitle">Net Worth</h2><div class="net-worth-rate"><span class="net-worth-rate-label">Savings Rate</span><strong id="netWorthSavingsRate" aria-live="polite">—</strong><small>Target: 20%</small></div></div><div id="netWorthTotal" class="wealth-total" aria-live="polite">—</div>
       <div class="wealth-bar" aria-hidden="true"><span id="netWorthAssetBar"></span><span id="netWorthDebtBar"></span></div>
       <div class="wealth-values"><div><small>Total assets</small><strong id="netWorthAssets">—</strong></div><div><small>Total liabilities</small><strong id="netWorthDebts">—</strong></div></div>
       <p id="netWorthHealth" class="health-status" aria-live="polite">Not rated</p>
-      <p class="health-note">Net worth = what you own − what you owe. Savings and retirement balances are included automatically. Credit limits are not debts.</p>
+      <p class="health-note">Net worth = what you own − what you owe. Savings and retirement balances are included automatically. Credit limits are not debts.</p><p class="health-note" id="netWorthRateNote">Savings rate = (recorded savings + employee/employer 401(k) contributions) ÷ (paycheck + employee/employer 401(k) contributions) × 100. Excludes unallocated surplus. 20% is a flexible budgeting benchmark.</p>
       <details id="netWorthDetails" class="wealth-editor"><summary>Edit other assets &amp; liabilities</summary>
         <p class="health-note">Active budget version only. Enter current values not already counted in UAF, and total outstanding debt (not monthly payments). Enter 0 if none.</p>
         <form id="netWorthForm"><div class="field"><label for="netWorthOther">Other assets ($)</label><input id="netWorthOther" type="number" min="0" max="10000000000" step="0.01" required placeholder="Home, vehicle, other accounts"></div><div class="field"><label for="netWorthLiability">Outstanding liabilities ($)</label><input id="netWorthLiability" type="number" min="0" max="10000000000" step="0.01" required placeholder="Mortgage, loans, card balances"></div><button class="save-btn" type="submit" id="netWorthSave">Save net worth inputs</button></form>
@@ -640,7 +649,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.42</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.43</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
@@ -834,12 +843,14 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
   $('filters').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
   document.querySelectorAll('.period-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.period===period));
   const initialView=settings.activeView||'home';
-  showView(initialView);
+  showView(initialView,true);
   $('storageStatus').textContent='IndexedDB · local';
   fillCategories();
   refreshScenarios();
   loadSalary();
   render();
+  // Reset to the top after initial rendering (including restored active tab).
+  scrollPageTo(0);
  }
  const monthTx=()=>transactions.filter(t=>(t.scenarioId||'default')===settings.activeScenarioId);
  const monthlyAmount=t=>Number(t.amount)*({week:4,biweekly:2,month:1,quarter:1/3,year:1/12}[t.frequency]||1);
@@ -1220,11 +1231,28 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
   $('scenarioSelect').addEventListener('change',async()=>{settings.activeScenarioId=$('scenarioSelect').value;refreshYearCode();await persistSetting('activeScenarioId',settings.activeScenarioId);loadSalary();render()});
   $('newScenario').addEventListener('click',createScenario);$('renameScenario').addEventListener('click',renameScenario);
  document.querySelectorAll('.period-tabs button').forEach(b=>b.addEventListener('click',async()=>{period=b.dataset.period;document.querySelectorAll('.period-tabs button').forEach(x=>x.classList.toggle('active',x.dataset.period===period));render();renderSalary();await persistSetting('period',period)}));
- function showView(view){
+ // Keep scroll positions in memory only; reload starts fresh.
+ const tabScrollPositions=new Map();
+ let visibleView='home';
+ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(_){}
+ function currentPageScroll(){return Math.max(0,window.scrollY||window.pageYOffset||0)}
+ function scrollPageTo(top,smooth=false){
+  // Flush the display change before scrolling, without a delayed callback that
+  // could override explicit scrollIntoView calls from the salary/contribution links.
+  void document.documentElement.scrollHeight;
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if(smooth&&!reduced){try{window.scrollTo({top,left:0,behavior:'smooth'});return}catch(_){}}
+  window.scrollTo(0,top);
+ }
+ function showView(view,initial=false){
   if(!['home','income','stats','budget','savings','profile'].includes(view))view='home';
+  if(!initial&&view===visibleView){tabScrollPositions.set(view,0);scrollPageTo(0,true);return view}
+  if(initial)tabScrollPositions.clear();else tabScrollPositions.set(visibleView,currentPageScroll());
   document.querySelectorAll('.nav-item').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===view+'View'));
   if(view==='profile')$('headerProfileInitial').setAttribute('aria-current','page');else $('headerProfileInitial').removeAttribute('aria-current');
+  visibleView=view;
+  scrollPageTo(initial?0:(tabScrollPositions.get(view)||0));
   return view;
  }
  document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.addEventListener('click',async()=>{await persistSetting('activeView',showView(b.dataset.view))}));
@@ -1489,7 +1517,19 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
  function netWorthEntry(){const x=settings.netWorthByScenario?.[settings.activeScenarioId];return validNetWorthEntry(x)?x:null}
  function worthRating(assets,debt){if(!Number.isFinite(assets)||!Number.isFinite(debt)||assets<0||debt<0||assets===0&&debt===0)return 'unrated';if(debt>assets)return 'bad';const equity=(assets-debt)/assets*100;return equity>=50?'excellent':equity>=25?'good':'fair'}
  let worthFormScenario=null,worthFormEntry=null,worthBusy=false;
+ function confirmedSavingsRate(paycheck,manual,employee,employer){
+  if(![paycheck,manual,employee,employer].every(n=>Number.isFinite(n)&&n>=0))return NaN;
+  const base=paycheck+employee+employer,total=manual+employee+employer;
+  return base>0&&Number.isFinite(base)&&Number.isFinite(total)?total/base*100:NaN;
+ }
+ function renderNetWorthSavingsRate(){
+  const v=committedSalary(),scale=v.periods;
+  const rate=confirmedSavingsRate(paycheckForPeriod(v,1),savingsExpenses(),v.contribution*scale,v.match*scale);
+  $('netWorthSavingsRate').textContent=Number.isFinite(rate)?rate.toFixed(1)+'%':'—';
+  $('netWorthSavingsRate').setAttribute('aria-label',Number.isFinite(rate)?'Savings rate '+rate.toFixed(1)+' percent':'Savings rate unavailable; save a salary statement');
+ }
  function renderNetWorth(tracked){
+  renderNetWorthSavingsRate();
   const entry=netWorthEntry(),valid=Number.isFinite(tracked)&&tracked>=0&&Number.isSafeInteger(Math.round(tracked*100))&&retirementAccounts().every(a=>Number.isFinite(Number(a.balance))&&Number(a.balance)>=0),known=valid?Math.round(tracked*100):0;
   const assets=entry&&valid?known+entry.other:null,debt=entry?entry.debt:null,has=assets!==null&&Number.isSafeInteger(assets);
   $('netWorthAssets').textContent=has?money(assets/100):valid?money(known/100)+' tracked':'—';$('netWorthDebts').textContent=debt!==null?money(debt/100):'—';
