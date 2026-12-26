@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.45 — Personal Budget</title>
+<title>UAF 1.1.46 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -426,12 +426,12 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 @media(max-width:360px){#yoyGrowthCard .growth-compare-table th,#yoyGrowthCard .growth-compare-table td{font-size:10px;padding:9px 2px}}
 </style>
 <style>
-/* UAF 1.1.45: Savings period selector follows the existing shared period. */
+/* UAF 1.1.46: Savings period selector follows the existing shared period. */
 #savingsView .period-tabs button{white-space:nowrap}
 #savingsView .period-tabs button.active{background:#087658;border-color:#087658;box-shadow:0 7px 15px #08765833}
 </style>
 <style>
-/* UAF 1.1.45: compact local financial tools and neutral, readable ratings. */
+/* UAF 1.1.46: compact local financial tools and neutral, readable ratings. */
 .health-block{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
 .health-status{font-size:13px;font-weight:750;margin:9px 0 4px;line-height:1.4;overflow-wrap:anywhere}
 .health-note{font-size:11px;line-height:1.45;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
@@ -454,7 +454,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 @media(max-width:360px){.wealth-heading{flex-wrap:wrap}.wealth-values strong{font-size:14px}}
 </style>
 <style>
-/* UAF 1.1.45: Savings Rate in the existing Net Worth dashboard. */
+/* UAF 1.1.46: Savings Rate in the existing Net Worth dashboard. */
 .net-worth-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
 .net-worth-heading h2{min-width:0}
 .net-worth-rate{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;min-width:0}
@@ -463,7 +463,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 .light-theme #netWorthSavingsRate{color:#087c60}
 </style>
 <style>
-/* UAF 1.1.45: compact goal, contribution and reward dashboards. */
+/* UAF 1.1.46: compact goal, contribution and reward dashboards. */
 #savingsView #contributionsCard{padding:20px;border-radius:var(--radius)}
 .contrib-period,.tool-count{font-size:12px;color:var(--muted);margin:4px 0 0}
 #contributionsCard #contributionsSummary{margin:5px 0 12px}
@@ -514,7 +514,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 @media(max-width:360px){#savingsView #contributionsCard,#giftCardsCard{padding:15px}.gift-row{grid-template-columns:43px minmax(0,1fr) minmax(0,auto);gap:6px}.gift-mini{height:28px}.gift-value{font-size:13px}}
 </style>
 <style>
-/* UAF 1.1.45: compact Money Out allocation and Lunch Budget Tool rating. */
+/* UAF 1.1.46: compact Money Out allocation and Lunch Budget Tool rating. */
 .money-out-meta{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px 10px;margin:3px 0 7px;font-size:12px;color:var(--muted);line-height:1.35}
 .money-out-meta strong{font-size:12px;font-weight:700;overflow-wrap:anywhere}
 .money-out-bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
@@ -542,6 +542,51 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 .lunch-rating-key{margin-top:9px}
 #lunchBody{border-top:1px solid var(--line);margin-top:12px}
 @media(max-width:360px){.money-out-meta,.money-out-meta strong{font-size:11px}.lunch-target-row{font-size:11px}}
+</style>
+<style>
+/* UAF 1.1.46: HOME detail hierarchy and dual runway comparison. */
+#categoryBars .category-row{margin:12px 0}
+#categoryBars .category-row .budget-label{gap:7px;margin-bottom:6px}
+#categoryBars .category-share{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+#categoryBars .category-amount{font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;max-width:48%;min-width:0}
+#categoryBars .category-toggle{min-height:30px}
+#categoryBars .category-amount{min-height:30px}
+#categoryBars .category-row .bar{height:7px}
+#categoryBars .category-children{margin-top:6px}
+#categoryBars .category-child{padding:8px 0}
+.tx-total-label{margin:8px 0 2px;color:var(--muted);font-size:12px}
+.transactions #transactionSubtotal{margin:0 0 11px;font-size:clamp(24px,7vw,30px);font-variant-numeric:tabular-nums}
+.tx-subtotals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.tx-subtotals>div{min-width:0;display:grid;gap:4px}
+.tx-subtotals small{font-size:12px;color:var(--muted)}
+.tx-subtotals strong{font-size:clamp(16px,5vw,22px);font-weight:750;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.light-theme .tx-subtotals .subtotal-income{color:#087c60}.light-theme .tx-subtotals .subtotal-expense{color:#c6283e}
+#runwayCard .runway-heading{margin:0}
+#runwayCard .dashboard-toggle{min-height:44px}
+.runway-title{display:flex;align-items:center;gap:8px;min-width:0}
+#runwayCard .runway-title .runway-icon{width:27px;height:27px;transform:none}
+.runway-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}
+.runway-metric{min-width:0;display:flex;flex-direction:column;gap:5px}
+.runway-metric+.runway-metric{border-left:1px solid var(--line);padding-left:12px}
+.runway-label,.runway-caption{font-size:12px;color:var(--muted);line-height:1.35}
+.runway-months{display:flex;gap:4px;align-items:baseline;flex-wrap:wrap}
+.runway-months strong{font-size:clamp(24px,7vw,32px);font-weight:800;line-height:1.15;letter-spacing:-.65px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.runway-months small{font-size:11px;color:var(--muted)}
+.runway-core .runway-months strong{color:#34d399}.runway-baseline .runway-months strong{color:#65bce0}
+.light-theme .runway-core .runway-months strong{color:#087c60}.light-theme .runway-baseline .runway-months strong{color:#146e92}
+#runwayCard .health-status{margin:0;font-size:12px;line-height:1.4}
+.runway-track{height:8px;overflow:hidden;border-radius:8px;background:var(--line);margin:4px 0}
+.runway-track span{display:block;height:100%;width:0;border-radius:8px}
+#coreRunwayBar{background:#13b887}#baselineRunwayBar{background:#2596be}
+#runwayBody{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}
+.runway-details{display:grid;gap:8px}
+.runway-details>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:8px;align-items:baseline;font-size:12px;color:var(--muted)}
+.runway-details strong{font-size:14px;color:var(--text);overflow-wrap:anywhere;text-align:right;font-variant-numeric:tabular-nums}
+.runway-details .runway-full-expense{border-top:1px solid var(--line);padding-top:9px;font-weight:700;color:var(--text)}
+.runway-delta-box{display:grid;gap:4px;padding:10px 12px;background:var(--panel2);border-radius:10px;margin:12px 0}
+.runway-delta-box small{color:var(--muted);font-size:12px}
+.runway-delta-box strong{font-size:20px;color:#34d399;overflow-wrap:anywhere}.light-theme .runway-delta-box strong{color:#087c60}
+@media(max-width:360px){.runway-pair{gap:8px}.runway-metric+.runway-metric{padding-left:8px}#categoryBars .category-row .budget-label{gap:4px}#categoryBars .category-share{font-size:10px}}
 </style>
 </head>
 <body>
@@ -572,7 +617,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
     </section>
     <section class="card"><h2><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="categoryBody">Category Breakdown<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="dashboard-subtotal" id="categorySubtotal">$0.00</div><div id="categoryBody" hidden><div id="categoryBars"></div></div></section>
     <section class="card transactions">
-      <h2><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="recentBody">Transactions<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="dashboard-subtotal" id="transactionSubtotal"></div><div id="recentBody" hidden><div class="card-head"><button class="details" id="allTransactions">See all <span>›</span></button></div><div class="filter-row" id="filters"><button class="active" data-filter="all">All</button><button data-filter="income">Income</button><button data-filter="expense">Expenses</button></div>
+      <h2><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="recentBody">Transactions<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="transaction-overview"><p class="tx-total-label" id="transactionScope">Net transactions</p><div class="dashboard-subtotal" id="transactionSubtotal">$0.00</div><div class="tx-subtotals"><div><small>Income</small><strong id="transactionIncome" class="subtotal-income">$0.00</strong></div><div><small>Expenses</small><strong id="transactionExpenses" class="subtotal-expense">$0.00</strong></div></div></div><div id="recentBody" hidden><div class="card-head"><button class="details" id="allTransactions">See all <span>›</span></button></div><div class="filter-row" id="filters"><button class="active" data-filter="all">All</button><button data-filter="income">Income</button><button data-filter="expense">Expenses</button></div>
       <div class="tx-list" id="txList"></div></div>
     </section>
   </section>
@@ -593,7 +638,15 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
     
     
     
-    <section class="card preview-card"><h2 class="runway-heading"><svg class="runway-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="24" height="19" rx="2"/><path d="M9 8l2-5h7l2 5M12 12h4v4h4v4h-4v4h-4v-4H8v-4h4z"/><circle cx="25" cy="25" r="6" fill="#151b25"/><path d="M27 22.5h-3a1.25 1.25 0 0 0 0 2.5h2a1.25 1.25 0 0 1 0 2.5h-3M25 21v8"/></svg>Emergency Funds Runway</h2><div class="preview-value" id="statsRunway">— Months</div><p class="health-status" id="runwayHealth" aria-live="polite">Not rated</p><p class="health-note">UAF guide: 6+ months excellent, 3–&lt;6 good, 1–&lt;3 fair, &lt;1 bad. Personal needs vary; FINRA’s common emergency-fund target is 3–6 months of expenses.</p><p class="subtle">Savings account balances ÷ monthly essentials.<br>Includes Savings BPPR, Savings BPPR ATH, Savings PenFed and Savings Coopaca only. CDs, IRAs and 401(k) are excluded.</p></section>
+    <section class="card preview-card" id="runwayCard"><h2 class="runway-heading"><button class="dashboard-toggle" type="button" aria-expanded="false" aria-controls="runwayBody"><span class="runway-title"><svg class="runway-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="24" height="19" rx="2"/><path d="M9 8l2-5h7l2 5M12 12h4v4h4v4h-4v4h-4v-4H8v-4h4z"/><circle cx="25" cy="25" r="6" fill="#151b25"/><path d="M27 22.5h-3a1.25 1.25 0 0 0 0 2.5h2a1.25 1.25 0 0 1 0 2.5h-3M25 21v8"/></svg>Emergency Funds Runway</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+      <div class="runway-pair"><div class="runway-metric runway-core"><span class="runway-label">Core Runway</span><div class="runway-months"><strong id="statsRunway">—</strong><small>months</small></div><p class="health-status" id="runwayHealth" aria-live="polite">Not rated</p><div class="runway-track" id="coreRunwayTrack" role="img" aria-label="Core runway unavailable"><span id="coreRunwayBar"></span></div><small class="runway-caption">Essentials only</small></div>
+      <div class="runway-metric runway-baseline"><span class="runway-label">Baseline Runway</span><div class="runway-months"><strong id="baselineRunway">—</strong><small>months</small></div><p class="health-status" id="baselineRunwayHealth" aria-live="polite">Not rated</p><div class="runway-track" id="baselineRunwayTrack" role="img" aria-label="Baseline runway unavailable"><span id="baselineRunwayBar"></span></div><small class="runway-caption">Normal lifestyle</small></div></div>
+      <div id="runwayBody" hidden><div class="runway-details"><div><span>Liquid savings available</span><strong id="runwayLiquid">—</strong></div><div><span>Monthly essential expenses</span><strong id="runwayEssentials">$0.00</strong></div><div><span>Monthly non-essential expenses</span><strong id="runwayNonessentials">$0.00</strong></div><div class="runway-full-expense"><span>Total monthly living expenses</span><strong id="runwayTotalExpenses">$0.00</strong></div></div>
+      <div class="runway-delta-box"><small>Extra runway with essentials-only spending</small><strong id="runwayDelta">—</strong></div>
+      <p class="health-note" id="runwayDataNote"></p><p class="health-note">Core = liquid savings ÷ monthly essentials. Baseline = liquid savings ÷ (monthly essentials + non-essentials). No incoming salary, investment withdrawals or ongoing savings/401(k) contributions assumed.</p>
+      <p class="health-note">Includes Savings BPPR, Savings BPPR ATH, Savings PenFed and Savings Coopaca only. CDs, IRAs, 401(k), credit limits and gift cards are excluded.</p>
+      <p class="health-note">Bars show progress toward 6 months. UAF guide: 6+ months excellent, 3–&lt;6 good, 1–&lt;3 fair, &lt;1 bad. Personal needs vary; FINRA’s common emergency-fund target is 3–6 months of expenses. Baseline is a planning estimate, not a guarantee.</p></div>
+    </section>
     
     <section class="card preview-card" id="dtiCard"><h2>Debt-to-Income (DTI) Ratio</h2><div class="dti-layout"><div class="dti-ring" id="dtiRing"><strong id="dtiPercent">—</strong></div><div class="composition-legend"><div><span class="dot" style="background:#0079ad"></span> Monthly debt <strong id="dtiDebt">—</strong></div><div><span class="dot" style="background:#80c9df"></span> Gross monthly income <strong id="dtiGross">$0.00</strong></div></div></div><p class="subtle">Monthly debt payments ÷ gross monthly income × 100. Around 36% or below is generally favorable; 37–43% is elevated; above 43% may limit borrowing. Lender limits vary.</p><details><summary>Choose recurring debt payments</summary><p class="subtle">Select only loan, mortgage and required credit payments already recorded as expenses. Do not select ordinary bills or savings. Save an empty selection to confirm no debt.</p><div id="dtiChoices"></div><button type="button" class="save-btn" id="dtiSave">Save debt selection</button></details><p class="subtle" id="dtiStatus"></p></section>
     <section class="card" id="creditCardsCard" aria-labelledby="creditCardsTitle">
@@ -752,7 +805,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.45</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.46</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
@@ -965,7 +1018,11 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
  const legacyEssential=new Set(["Housing (Mortgage)", "Phone Service", "House Insurance", "Health Insurance", "Car Insurance", "Coopaca Membership", "Gas", "Lunch", "Groceries", "Car Payment", "Cable TV / Internet (Liberty)"]),legacyNonessential=new Set(["Miscellaneous", "Netflix", "Netflix (Papi)", "Adobe Photography", "Disney+", "Costco Membership", "HBO Max", "Apple Music", "Apple TV", "Amazon Prime", "Smugmug", "Go Daddy", "Peacock Premium", "AMC+", "Express VPN", "Nutrafol", "Masterclass"]);
  function allocation(t){if(['essential','nonessential','savings'].includes(t.allocation))return t.allocation;if(t.category!=='Coopaca Membership'&&[t.title,t.category].some(x=>/coopaca|penfed|\bsavings\b|\b401\s*\(?k\)?|\bira\b|\bcds?\b/i.test(String(x))))return 'savings';return legacyEssential.has(t.category)||['Food','Transport','Bills','Housing','Health'].includes(t.category)?'essential':'nonessential'}
  function groupTotal(g){return monthTx().filter(t=>t.type==='expense'&&allocation(t)===g).reduce((a,t)=>a+monthlyAmount(t),0)}
- function updateRunway(){const e=groupTotal('essential'),a=retirementAccounts().filter(x=>['savings-bppr','savings-ath','savings-penfed','savings-coopaca'].includes(retirementBucket(x))).reduce((n,x)=>n+Number(x.balance),0),v=e>0?(a/e).toFixed(1)+' Months':'— Months';$('statsRunway').textContent=v;renderRunwayHealth(e,a)}
+ function updateRunway(){
+  const e=groupTotal('essential'),n=groupTotal('nonessential'),accounts=retirementAccounts().filter(x=>['savings-bppr','savings-ath','savings-penfed','savings-coopaca'].includes(retirementBucket(x))),a=accounts.reduce((sum,x)=>sum+Number(x.balance),0);
+  const hasBalances=accounts.length>0&&accounts.every(x=>Number.isFinite(Number(x.balance))&&Number(x.balance)>=0)&&Number.isFinite(a);
+  renderDualRunway(e,n,a,hasBalances);
+ }
  function renderMoneyOutIndicators(v,factor){
   const paycheck=paycheckForPeriod(v,factor),arr=monthTx();
   for(const [prefix,group] of [['Essential','essential'],['Nonessential','nonessential']]){
@@ -1053,7 +1110,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
   renderFinancialHistory();
   const filtered=arr.filter(t=>filter==='all'||t.type===filter).sort((a,b)=>b.date.localeCompare(a.date));
   $('txList').innerHTML=filtered.length?filtered.map(t=>`<div class="tx"><div class="tx-icon">${categories[t.category]?.icon||'📦'}</div><div class="tx-info" data-edit="${escapeHtml(t.id)}" role="button" tabindex="0" aria-label="Edit transaction"><div class="tx-title">${escapeHtml(t.title)}</div><div class="tx-date">${new Date(t.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})} · ${escapeHtml(t.category)}</div></div><div class="tx-right"><div class="tx-amount ${t.type}">${t.type==='income'?'+':'−'}${money(Number(t.amount))}${({week:'/Wk',biweekly:'/2 Wks',month:'/Mo',quarter:'/Qtr',year:'/Yr'})[t.frequency]||'/Mo'}</div><div class="tx-actions"><button type="button" data-edit="${escapeHtml(t.id)}">Edit</button><button data-delete="${escapeHtml(t.id)}" aria-label="Delete ${escapeHtml(t.title)}">Delete</button></div></div></div>`).join(''):'<div class="empty">No transactions for this period.</div>';
-  $('categorySubtotal').textContent=money(homeExpenses);const ft=totals(filtered);$('transactionSubtotal').innerHTML=`${money((ft.income-ft.expenses)*factor)} <span class="subtotal-detail">(<span class="subtotal-income">${money(ft.income*factor)}</span> − <span class="subtotal-expense">${money(ft.expenses*factor)}</span>)</span>`; $('categoryBars').innerHTML=Object.keys(categoryTotals).map(n=>categoryRow(n,categoryTotals[n]*factor,homeExpenses,spendingColors[n],factor)).join('')||'<p class="subtle">Add expenses to see your category breakdown.</p>';
+  $('categorySubtotal').textContent=money(homeExpenses);const ft=totals(filtered);$('transactionSubtotal').textContent=money((ft.income-ft.expenses)*factor);$('transactionIncome').textContent=money(ft.income*factor);$('transactionExpenses').textContent=money(ft.expenses*factor);$('transactionScope').textContent=filter==='income'?'Net transactions · Income filter':filter==='expense'?'Net transactions · Expenses filter':'Net transactions'; $('categoryBars').innerHTML=Object.keys(categoryTotals).map(n=>categoryRow(n,categoryTotals[n]*factor,homeExpenses,spendingColors[n],factor)).join('')||'<p class="subtle">Add expenses to see your category breakdown.</p>';
   renderSalary();
   $('annualBonusInput').value=annualBonus()?.amount||0;
   renderBudget();
@@ -1096,7 +1153,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
  function categoryItems(name){return monthTx().filter(t=>t.type==='expense'&&allocation(t)!=='savings'&&(t.category||'Uncategorized')===name)}
  function categoryRow(name,value,total,color,factor){
   const key=JSON.stringify([settings.activeScenarioId,name]),open=expandedCategories.has(key),safe=escapeHtml(name),pct=total?Math.max(0,Math.min(100,value/total*100)):0;
-  return `<div class="budget-row category-row"><div class="budget-label"><button type="button" class="category-toggle" data-toggle-category="${safe}" aria-expanded="${open}"><span class="category-chevron" aria-hidden="true">${open?'▾':'▸'}</span> ${safe}</button><button type="button" class="category-amount" data-edit-category="${safe}" aria-label="Edit transaction in ${safe}">${money(value)}</button></div><div class="bar"><span style="width:${pct}%;background:${color}"></span></div><div class="category-children" ${open?'':'hidden'}>${categoryItems(name).map(t=>`<button type="button" class="category-child" data-category-tx="${escapeHtml(t.id)}"><span>${escapeHtml(t.title)}<small>${escapeHtml(t.date)} · ${escapeHtml(t.frequency||'month')}</small></span><strong>${money(monthlyAmount(t)*factor)} <small>Edit</small></strong></button>`).join('')}</div></div>`;
+  return `<div class="budget-row category-row"><div class="budget-label"><button type="button" class="category-toggle" data-toggle-category="${safe}" aria-expanded="${open}"><span class="category-chevron" aria-hidden="true">${open?'▾':'▸'}</span> ${safe}</button><span class="category-share" aria-label="${total>0?pct.toFixed(1)+' percent of total spending':'No spending share'}">${total>0?pct.toFixed(1)+'%':'—'}</span><button type="button" class="category-amount" data-edit-category="${safe}" aria-label="Edit transaction in ${safe}">${money(value)}</button></div><div class="bar"><span style="width:${pct}%;background:${color}"></span></div><div class="category-children" ${open?'':'hidden'}>${categoryItems(name).map(t=>`<button type="button" class="category-child" data-category-tx="${escapeHtml(t.id)}"><span>${escapeHtml(t.title)}<small>${escapeHtml(t.date)} · ${escapeHtml(t.frequency||'month')}</small></span><strong>${money(monthlyAmount(t)*factor)} <small>Edit</small></strong></button>`).join('')}</div></div>`;
  }
  function bar(name,value,total,color,isBudget=false){const pct=total?Math.min(100,value/total*100):0;return `<div class="budget-row"><div class="budget-label"><span>${categories[name]?.icon||''} ${escapeHtml(name)}</span><strong>${money(value)}${isBudget?' / '+money(total):''}</strong></div><div class="bar"><span style="width:${pct}%;background:${color}"></span></div></div>`}
  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1655,10 +1712,18 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
   healthText('ruleHealth',overall,overall==='unrated'?'Not rated · save income and expenses':healthNames[overall]+' · budget allocation');
  }
  function runwayRating(months){return !Number.isFinite(months)||months<0?'unrated':months>=6?'excellent':months>=3?'good':months>=1?'fair':'bad'}
- function renderRunwayHealth(expenses,assets){
-  const hasBalances=retirementAccounts().some(a=>['savings-bppr','savings-ath','savings-penfed','savings-coopaca'].includes(retirementBucket(a)));
-  const months=expenses>0&&hasBalances?assets/expenses:NaN,r=runwayRating(months);
-  healthText('runwayHealth',r,r==='unrated'?'Not rated · enter savings balances and essentials':healthNames[r]+' · emergency coverage');
+ function runwayMonths(assets,expenses,hasBalances){return hasBalances&&Number.isFinite(assets)&&assets>=0&&Number.isFinite(expenses)&&expenses>0?assets/expenses:NaN}
+ function renderDualRunway(essential,nonessential,assets,hasBalances){
+  const full=essential+nonessential,core=runwayMonths(assets,essential,hasBalances),baseline=runwayMonths(assets,full,hasBalances);
+  const fmt=n=>Number.isFinite(n)?n.toFixed(1):'—';
+  for(const [months,valueId,healthId,barId,trackId,label] of [[core,'statsRunway','runwayHealth','coreRunwayBar','coreRunwayTrack','Core'],[baseline,'baselineRunway','baselineRunwayHealth','baselineRunwayBar','baselineRunwayTrack','Baseline']]){
+   const valid=Number.isFinite(months),rating=runwayRating(months);
+   $(valueId).textContent=fmt(months);healthText(healthId,rating,healthNames[rating]);
+   $(barId).style.width=(valid?Math.min(100,Math.max(0,months/6*100)):0)+'%';$(trackId).setAttribute('aria-label',valid?label+' runway '+fmt(months)+' months; progress toward 6 months':label+' runway unavailable');
+  }
+  $('runwayLiquid').textContent=hasBalances?money(assets):'—';$('runwayEssentials').textContent=money(essential);$('runwayNonessentials').textContent=money(nonessential);$('runwayTotalExpenses').textContent=money(full);
+  $('runwayDelta').textContent=Number.isFinite(core)&&Number.isFinite(baseline)?'+'+Math.max(0,core-baseline).toFixed(1)+' months':'—';
+  const note=$('runwayDataNote');note.textContent=!hasBalances?'Enter liquid savings balances to calculate runways.':essential<=0?'Core runway requires positive monthly essential expenses.':full<=0?'Enter positive monthly living expenses.':'';note.hidden=!note.textContent;
  }
  // Net worth inputs belong to the active scenario, just like retirement balances.
  const wealthMaxCents=1000000000000;
