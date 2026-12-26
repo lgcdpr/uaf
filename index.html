@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.44 — Personal Budget</title>
+<title>UAF 1.1.45 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -426,12 +426,12 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 @media(max-width:360px){#yoyGrowthCard .growth-compare-table th,#yoyGrowthCard .growth-compare-table td{font-size:10px;padding:9px 2px}}
 </style>
 <style>
-/* UAF 1.1.44: Savings period selector follows the existing shared period. */
+/* UAF 1.1.45: Savings period selector follows the existing shared period. */
 #savingsView .period-tabs button{white-space:nowrap}
 #savingsView .period-tabs button.active{background:#087658;border-color:#087658;box-shadow:0 7px 15px #08765833}
 </style>
 <style>
-/* UAF 1.1.44: compact local financial tools and neutral, readable ratings. */
+/* UAF 1.1.45: compact local financial tools and neutral, readable ratings. */
 .health-block{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
 .health-status{font-size:13px;font-weight:750;margin:9px 0 4px;line-height:1.4;overflow-wrap:anywhere}
 .health-note{font-size:11px;line-height:1.45;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
@@ -454,7 +454,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 @media(max-width:360px){.wealth-heading{flex-wrap:wrap}.wealth-values strong{font-size:14px}}
 </style>
 <style>
-/* UAF 1.1.44: Savings Rate in the existing Net Worth dashboard. */
+/* UAF 1.1.45: Savings Rate in the existing Net Worth dashboard. */
 .net-worth-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
 .net-worth-heading h2{min-width:0}
 .net-worth-rate{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;min-width:0}
@@ -463,7 +463,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 .light-theme #netWorthSavingsRate{color:#087c60}
 </style>
 <style>
-/* UAF 1.1.44: compact goal, contribution and reward dashboards. */
+/* UAF 1.1.45: compact goal, contribution and reward dashboards. */
 #savingsView #contributionsCard{padding:20px;border-radius:var(--radius)}
 .contrib-period,.tool-count{font-size:12px;color:var(--muted);margin:4px 0 0}
 #contributionsCard #contributionsSummary{margin:5px 0 12px}
@@ -512,6 +512,36 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 #giftCardEditor{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}#giftCardEditor h3{font-size:14px;margin:0 0 12px}
 #giftCardColor{height:44px;max-width:96px;padding:3px}#giftCardExpiry{min-width:0}
 @media(max-width:360px){#savingsView #contributionsCard,#giftCardsCard{padding:15px}.gift-row{grid-template-columns:43px minmax(0,1fr) minmax(0,auto);gap:6px}.gift-mini{height:28px}.gift-value{font-size:13px}}
+</style>
+<style>
+/* UAF 1.1.45: compact Money Out allocation and Lunch Budget Tool rating. */
+.money-out-meta{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px 10px;margin:3px 0 7px;font-size:12px;color:var(--muted);line-height:1.35}
+.money-out-meta strong{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.money-out-bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.money-out-bar span{display:block;height:100%;width:0;border-radius:8px}
+.essential-bar-fill{background:#ff9b45}.nonessential-bar-fill{background:#ff5267}
+.lunch-overview{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:7px}
+.lunch-overview-total{min-width:0}.lunch-estimate-label{color:var(--muted);font-size:12px}
+#lunchCard #lunchTotal{margin:3px 0 0;overflow-wrap:anywhere}
+.light-theme #lunchCard #lunchTotal{color:#a42c88}
+.lunch-overview-rating{display:grid;gap:2px;text-align:right;min-width:0;flex:0 1 auto;padding-bottom:2px}
+#lunchShare{font-size:clamp(19px,5.5vw,24px);font-weight:800;line-height:1.15;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#lunchRating{font-size:13px;font-weight:750}
+.lunch-gauge{position:relative;margin:12px 0 5px;padding-top:12px}
+.lunch-gauge-track{height:10px;border-radius:8px;overflow:hidden;display:flex}
+.lunch-gauge-track span:nth-child(1){width:30%;background:#13b887}.lunch-gauge-track span:nth-child(2){width:20%;background:#8bc76b}.lunch-gauge-track span:nth-child(3){width:30%;background:#efa638}.lunch-gauge-track span:nth-child(4){width:20%;background:#e65365}
+.lunch-gauge-marker{position:absolute;top:2px;left:0;transform:translateX(-50%);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--text)}
+.lunch-gauge-marker::after{content:"";position:absolute;top:0;left:-1px;width:2px;height:11px;background:var(--text)}
+.lunch-gauge-labels{position:relative;height:20px;margin-top:5px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lunch-gauge-labels span{position:absolute;transform:translateX(-50%);left:30%;white-space:nowrap}
+.lunch-gauge-labels span:first-child{left:0;transform:none}.lunch-gauge-labels span:nth-child(3){left:50%}.lunch-gauge-labels span:nth-child(4){left:80%}.lunch-gauge-labels span:last-child{left:auto;right:0;transform:none}
+.lunch-target-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:8px;align-items:baseline;font-size:12px;margin-top:7px;color:var(--muted)}
+.lunch-target-row strong{color:var(--text);font-size:13px;overflow-wrap:anywhere;text-align:right;font-variant-numeric:tabular-nums}
+#lunchTargetDelta{font-weight:650;margin-top:8px}
+#lunchTargetDelta[data-health="good"]{color:#7ed7bd}#lunchTargetDelta[data-health="bad"]{color:#ff8291}.light-theme #lunchTargetDelta[data-health="good"]{color:#246e55}.light-theme #lunchTargetDelta[data-health="bad"]{color:#b62942}
+.lunch-rating-key{margin-top:9px}
+#lunchBody{border-top:1px solid var(--line);margin-top:12px}
+@media(max-width:360px){.money-out-meta,.money-out-meta strong{font-size:11px}.lunch-target-row{font-size:11px}}
 </style>
 </head>
 <body>
@@ -599,13 +629,16 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
         <p class="comparison-note" id="comparisonExplanation" hidden>Positive deltas mean version B is higher than A. Paycheck and surplus use the saved salary statement; bonus is separate. Credit limits and accumulated balances are excluded.</p>
       </div>
     </section>
-    <section class="card balance-card budget-dashboard budget-gray"><h2 class="eyebrow"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="essentialBody">Money Out | Essentials<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="budget-group-total essential-total" id="budgetEssentialTotal">$0.00</div><div id="essentialBody" hidden><ul id="budgetMoneyOut" style="list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;font-size:14px;font-weight:600"></ul><button type="button" class="save-btn" data-add-group="essential">+ Add Transaction Entry</button></div></section>
-    <section class="card balance-card budget-dashboard budget-gray"><h2 class="eyebrow"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="nonessentialBody">Money Out | Non-Essentials<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="budget-group-total nonessential-total" id="budgetNonessentialTotal">$0.00</div><div id="nonessentialBody" hidden><ul id="budgetNonEssentials" style="list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;font-size:14px;font-weight:600"></ul><button type="button" class="save-btn" data-add-group="nonessential">+ Add Transaction Entry</button></div></section>
+    <section class="card balance-card budget-dashboard budget-gray"><h2 class="eyebrow"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="essentialBody">Money Out | Essentials<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="budget-group-total essential-total" id="budgetEssentialTotal">$0.00</div><div class="money-out-meta"><span id="budgetEssentialCount">0 expense entries</span><strong class="essential-total" id="budgetEssentialShare">— of paycheck</strong></div><div class="money-out-bar" id="budgetEssentialBar" role="img" aria-label="Share of paycheck unavailable"><span class="essential-bar-fill" id="budgetEssentialFill"></span></div><div id="essentialBody" hidden><ul id="budgetMoneyOut" style="list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;font-size:14px;font-weight:600"></ul><button type="button" class="save-btn" data-add-group="essential">+ Add Transaction Entry</button></div></section>
+    <section class="card balance-card budget-dashboard budget-gray"><h2 class="eyebrow"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="nonessentialBody">Money Out | Non-Essentials<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="budget-group-total nonessential-total" id="budgetNonessentialTotal">$0.00</div><div class="money-out-meta"><span id="budgetNonessentialCount">0 expense entries</span><strong class="nonessential-total" id="budgetNonessentialShare">— of paycheck</strong></div><div class="money-out-bar" id="budgetNonessentialBar" role="img" aria-label="Share of paycheck unavailable"><span class="nonessential-bar-fill" id="budgetNonessentialFill"></span></div><div id="nonessentialBody" hidden><ul id="budgetNonEssentials" style="list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;font-size:14px;font-weight:600"></ul><button type="button" class="save-btn" data-add-group="nonessential">+ Add Transaction Entry</button></div></section>
 
 
     
     <section class="card preview-card rule-card"><h2>50/30/20 Rule</h2><div class="rule-ring-layout"><svg class="rule-rings" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" fill="none" stroke="#42c9d7" opacity=".15" stroke-width="8"/><circle id="ruleRingE" cx="60" cy="60" r="51" fill="none" stroke="#42c9d7" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)" visibility="hidden"/><circle cx="60" cy="60" r="37" fill="none" stroke="#fa4165" opacity=".15" stroke-width="8"/><circle id="ruleRingN" cx="60" cy="60" r="37" fill="none" stroke="#fa4165" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)" visibility="hidden"/><circle cx="60" cy="60" r="23" fill="none" stroke="#206f70" opacity=".15" stroke-width="8"/><circle id="ruleRingS" cx="60" cy="60" r="23" fill="none" stroke="#206f70" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)" visibility="hidden"/></svg><div class="rule-legend"><div class="rule-legend-row"><span class="rule-dot" style="background:#42c9d7"></span><span class="rule-label">Essentials</span><strong id="ruleE">—</strong></div><div class="rule-legend-row"><span class="rule-dot" style="background:#fa4165"></span><span class="rule-label">Non-Essentials</span><strong id="ruleN">—</strong></div><div class="rule-legend-row"><span class="rule-dot" style="background:#206f70"></span><span class="rule-label">Savings</span><strong id="ruleS">—</strong></div></div></div><p class="subtle">Based on net pay plus employee and employer 401(k) contributions.</p><div class="health-block"><p id="ruleHealth" class="health-status" aria-live="polite">Not rated</p><div class="health-pair"><span id="ruleHealthE">Essentials: —</span><span id="ruleHealthN">Non-Essentials: —</span><span id="ruleHealthS">Savings: —</span></div><p class="health-note">Targets: ≤50% essentials, ≤30% non-essentials, ≥20% savings. Savings includes surplus and is not necessarily deposited.</p><details class="health-details"><summary>Rating guide</summary><p class="health-note">For essentials and wants: excellent is at least 10 points below target, good is within target, fair is up to 10 points above, bad is more than 10 points above. Savings: excellent ≥30%, good ≥20%, fair ≥0%, bad &lt;0%. Overall uses the lowest rating. Based on CFPB’s flexible 50/30/20 rule of thumb; UAF uses its existing income basis and its own rating bands.</p></details></div></section>
-    <section class="card balance-card budget-dashboard budget-gray" id="lunchCard"><h2 class="eyebrow"><button type="button" id="lunchToggle" aria-expanded="false" aria-controls="lunchBody">Lunch Budget Tool <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="lunch-total" id="lunchTotal">$0.00</div><div id="lunchBody" hidden><p class="subtle" id="lunchDetail"></p><div id="lunchList"></div><form id="lunchForm" class="lunch-form"><label>Place / item<input id="lunchName" required maxlength="80" placeholder="Lunch or coffee place"></label><label>Type<select id="lunchType"><option>Lunch</option><option>Coffee</option></select></label><label>Price per visit ($)<input id="lunchPrice" type="number" min="0" max="100000" step="0.01" required></label><label>Visits per week<input id="lunchVisits" type="number" min="0" max="35" step="0.5" value="1" required></label><button class="save-btn" type="submit" id="lunchSave">Add place</button><button class="save-btn" type="button" id="lunchCancel" hidden>Cancel edit</button></form><p class="subtle">Planning estimate only; record actual expenses separately.</p></div></section>
+    <section class="card balance-card budget-dashboard budget-gray" id="lunchCard"><h2 class="eyebrow"><button type="button" id="lunchToggle" aria-expanded="false" aria-controls="lunchBody">Lunch Budget Tool <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="lunch-overview"><div class="lunch-overview-total"><span class="lunch-estimate-label" id="lunchEstimateLabel">Monthly estimate</span><div class="lunch-total" id="lunchTotal">$0.00</div></div><div class="lunch-overview-rating" aria-live="polite"><strong id="lunchShare" data-health="unrated">—</strong><span id="lunchRating" data-health="unrated">Not rated</span></div></div>
+      <div class="lunch-gauge" id="lunchGauge" role="img" aria-label="Lunch spending rating unavailable"><div class="lunch-gauge-track"><span></span><span></span><span></span><span></span></div><span id="lunchGaugeMarker" class="lunch-gauge-marker" hidden></span><div class="lunch-gauge-labels" aria-hidden="true"><span>0%</span><span>3%</span><span>5%</span><span>8%</span><span>10%+</span></div></div>
+      <div class="lunch-target-row"><span>Available to spend</span><strong id="lunchAvailable">—</strong></div><div class="lunch-target-row"><span>Maximum lunch budget target (5%)</span><strong id="lunchTarget">—</strong></div><p id="lunchTargetDelta" class="health-note" aria-live="polite">Save a salary statement to calculate the target.</p>
+      <p class="health-note lunch-rating-key">Personal rating: ≤3% Excellent · &gt;3–5% Good · &gt;5–8% Fair · &gt;8% Poor.</p><div id="lunchBody" hidden><p class="subtle" id="lunchDetail"></p><div id="lunchList"></div><form id="lunchForm" class="lunch-form"><label>Place / item<input id="lunchName" required maxlength="80" placeholder="Lunch or coffee place"></label><label>Type<select id="lunchType"><option>Lunch</option><option>Coffee</option></select></label><label>Price per visit ($)<input id="lunchPrice" type="number" min="0" max="100000" step="0.01" required></label><label>Visits per week<input id="lunchVisits" type="number" min="0" max="35" step="0.5" value="1" required></label><button class="save-btn" type="submit" id="lunchSave">Add place</button><button class="save-btn" type="button" id="lunchCancel" hidden>Cancel edit</button></form><p class="subtle">Planning estimate only; record actual expenses separately.</p></div></section>
   </section>
   <section class="view" id="savingsView">
     <section class="card" id="netWorthCard" aria-labelledby="netWorthTitle">
@@ -719,7 +752,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.44</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.45</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
@@ -933,7 +966,18 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
  function allocation(t){if(['essential','nonessential','savings'].includes(t.allocation))return t.allocation;if(t.category!=='Coopaca Membership'&&[t.title,t.category].some(x=>/coopaca|penfed|\bsavings\b|\b401\s*\(?k\)?|\bira\b|\bcds?\b/i.test(String(x))))return 'savings';return legacyEssential.has(t.category)||['Food','Transport','Bills','Housing','Health'].includes(t.category)?'essential':'nonessential'}
  function groupTotal(g){return monthTx().filter(t=>t.type==='expense'&&allocation(t)===g).reduce((a,t)=>a+monthlyAmount(t),0)}
  function updateRunway(){const e=groupTotal('essential'),a=retirementAccounts().filter(x=>['savings-bppr','savings-ath','savings-penfed','savings-coopaca'].includes(retirementBucket(x))).reduce((n,x)=>n+Number(x.balance),0),v=e>0?(a/e).toFixed(1)+' Months':'— Months';$('statsRunway').textContent=v;renderRunwayHealth(e,a)}
- function renderGroups(factor,cashFlow){const v=committedSalary(),scale=v.periods*factor,den=(paycheckPerPeriod(v)+v.contribution+v.match)*scale;for(const [id,n] of [['ruleE',groupTotal('essential')*factor],['ruleN',groupTotal('nonessential')*factor],['ruleS',cashFlow+groupTotal('savings')*factor+(v.contribution+v.match)*scale]]){const pct=den>0?n/den*100:NaN;$(id).textContent=Number.isFinite(pct)?pct.toFixed(1)+'%':'—';const ring=$('ruleRing'+id.slice(-1)),fill=Number.isFinite(pct)?Math.max(0,Math.min(100,pct)):0;ring.setAttribute('stroke-dasharray',`${fill} ${100-fill}`);ring.setAttribute('visibility',fill>0?'visible':'hidden');}renderRuleHealth(den,groupTotal('essential')*factor,groupTotal('nonessential')*factor,cashFlow+groupTotal('savings')*factor+(v.contribution+v.match)*scale);for(const [id,g] of [['budgetMoneyOut','essential'],['budgetNonEssentials','nonessential']]){$(g==='essential'?'budgetEssentialTotal':'budgetNonessentialTotal').textContent=money(groupTotal(g)*factor);$(id).innerHTML=monthTx().filter(t=>t.type==='expense'&&allocation(t)===g).map(t=>`<li class="budget-entry"><span>${escapeHtml(t.title)}</span><button type="button" data-entry="${escapeHtml(t.id)}">${money(monthlyAmount(t)*factor)}</button></li>`).join('')}updateRunway()}
+ function renderMoneyOutIndicators(v,factor){
+  const paycheck=paycheckForPeriod(v,factor),arr=monthTx();
+  for(const [prefix,group] of [['Essential','essential'],['Nonessential','nonessential']]){
+   const count=arr.filter(t=>t.type==='expense'&&allocation(t)===group).length,total=groupTotal(group)*factor;
+   const share=Number.isFinite(paycheck)&&paycheck>0&&Number.isFinite(total)&&total>=0?total/paycheck*100:NaN,valid=Number.isFinite(share);
+   $('budget'+prefix+'Count').textContent=count+' '+(count===1?'recurring expense':'recurring expenses');
+   $('budget'+prefix+'Share').textContent=valid?share.toFixed(1)+'% of paycheck':'— of paycheck';
+   $('budget'+prefix+'Fill').style.width=(valid?Math.min(100,Math.max(0,share)):0)+'%';
+   $('budget'+prefix+'Bar').setAttribute('aria-label',valid?share.toFixed(1)+' percent of paycheck'+(share>100?', bar capped at 100 percent':''):'Share of paycheck unavailable');
+  }
+ }
+ function renderGroups(factor,cashFlow){const v=committedSalary(),scale=v.periods*factor,den=(paycheckPerPeriod(v)+v.contribution+v.match)*scale;for(const [id,n] of [['ruleE',groupTotal('essential')*factor],['ruleN',groupTotal('nonessential')*factor],['ruleS',cashFlow+groupTotal('savings')*factor+(v.contribution+v.match)*scale]]){const pct=den>0?n/den*100:NaN;$(id).textContent=Number.isFinite(pct)?pct.toFixed(1)+'%':'—';const ring=$('ruleRing'+id.slice(-1)),fill=Number.isFinite(pct)?Math.max(0,Math.min(100,pct)):0;ring.setAttribute('stroke-dasharray',`${fill} ${100-fill}`);ring.setAttribute('visibility',fill>0?'visible':'hidden');}renderRuleHealth(den,groupTotal('essential')*factor,groupTotal('nonessential')*factor,cashFlow+groupTotal('savings')*factor+(v.contribution+v.match)*scale);for(const [id,g] of [['budgetMoneyOut','essential'],['budgetNonEssentials','nonessential']]){$(g==='essential'?'budgetEssentialTotal':'budgetNonessentialTotal').textContent=money(groupTotal(g)*factor);$(id).innerHTML=monthTx().filter(t=>t.type==='expense'&&allocation(t)===g).map(t=>`<li class="budget-entry"><span>${escapeHtml(t.title)}</span><button type="button" data-entry="${escapeHtml(t.id)}">${money(monthlyAmount(t)*factor)}</button></li>`).join('')}renderMoneyOutIndicators(v,factor);updateRunway()}
  function resolveSpendingColors(names,registered){
   const result=Object.create(null),used=new Set();
   const valid=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c);
@@ -1364,7 +1408,29 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 
  let lunchEdit=null;
  function lunchItems(){const a=settings.lunchByScenario?.[settings.activeScenarioId];return Array.isArray(a)?a.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&['Lunch','Coffee'].includes(x.type)&&Number.isFinite(x.price)&&x.price>=0&&Number.isFinite(x.visits)&&x.visits>=0):[]}
- function renderLunch(){const items=lunchItems(),weeks=({week:1,biweekly:2,month:4,year:48})[period]||4,weekly=items.reduce((n,x)=>n+x.price*x.visits,0),visits=items.reduce((n,x)=>n+x.visits,0);$('lunchTotal').textContent=money(weekly*weeks);$('lunchDetail').textContent=`${({week:'Weekly',biweekly:'Bi-Weekly',month:'Monthly',year:'Yearly'})[period]} estimate · ${Number((visits*weeks).toFixed(2))} visits · ${money(visits?weekly/visits:0)} average per visit`; $('lunchList').innerHTML=items.map(x=>`<div class="lunch-row"><span>${escapeHtml(x.name)} · ${escapeHtml(x.type)}<br>${money(x.price)} × ${x.visits}/week</span><button type="button" data-lunch-edit="${escapeHtml(x.id)}">Edit</button><button type="button" data-lunch-delete="${escapeHtml(x.id)}">Delete</button></div>`).join('');}
+ function lunchBudgetRating(share){return !Number.isFinite(share)||share<0?'unrated':share<=3?'excellent':share<=5?'good':share<=8?'fair':'bad'}
+ function renderLunchIndicator(estimate,hasItems,weeks){
+  const v=committedSalary(),factor=weeks/4,paycheck=paycheckForPeriod(v,factor),available=takeHomeForPeriod(v,factor);
+  const incomeReady=Number.isFinite(paycheck)&&paycheck>0&&Number.isFinite(available),target=incomeReady&&available>0?available*.05:NaN;
+  const share=Number.isFinite(target)&&hasItems&&Number.isFinite(estimate)&&estimate>=0?estimate/available*100:NaN;
+  const rating=lunchBudgetRating(share),valid=rating!=='unrated',names={excellent:'Excellent',good:'Good',fair:'Fair',bad:'Poor',unrated:'Not rated'};
+  $('lunchEstimateLabel').textContent=({week:'Weekly',biweekly:'Bi-Weekly',month:'Monthly',year:'Yearly'})[period]+' estimate';
+  // Show extra precision near a threshold if the normal rounding would imply a different rating.
+  let shown=valid?share.toFixed(1):'—';
+  if(valid&&lunchBudgetRating(Number(shown))!==rating){shown=share.toFixed(2);if(lunchBudgetRating(Number(shown))!==rating)shown=share.toFixed(3)}
+  $('lunchShare').textContent=valid?shown+'%':'—';$('lunchShare').dataset.health=rating;
+  $('lunchRating').textContent=names[rating];$('lunchRating').dataset.health=rating;
+  $('lunchGaugeMarker').hidden=!valid;$('lunchGaugeMarker').style.left=(valid?Math.max(0,Math.min(100,share/10*100)):0)+'%';
+  $('lunchGauge').setAttribute('aria-label',valid?shown+' percent of available spending, '+names[rating]+(share>10?', beyond gauge range':''):'Lunch spending rating unavailable');
+  $('lunchAvailable').textContent=incomeReady?money(available):'—';$('lunchTarget').textContent=Number.isFinite(target)?money(target):'—';
+  const delta=$('lunchTargetDelta');delta.dataset.health='unrated';
+  if(!incomeReady){delta.textContent='Save a salary statement to calculate the target.'}
+  else if(available<=0){delta.textContent='No positive available-to-spend balance; rating unavailable.'}
+  else if(!hasItems){delta.textContent='Add a lunch or coffee item to calculate the rating.'}
+  else if(!valid){delta.textContent='Rating unavailable; check the lunch amounts.'}
+  else{const cents=Math.round((target-estimate)*100);delta.dataset.health=cents<0?'bad':'good';delta.textContent=cents===0?'At your 5% target':money(Math.abs(cents)/100)+(cents>0?' below your target':' above your target')}
+ }
+ function renderLunch(){const items=lunchItems(),weeks=({week:1,biweekly:2,month:4,year:48})[period]||4,weekly=items.reduce((n,x)=>n+x.price*x.visits,0),visits=items.reduce((n,x)=>n+x.visits,0);$('lunchTotal').textContent=money(weekly*weeks);renderLunchIndicator(weekly*weeks,items.length>0,weeks);$('lunchDetail').textContent=`${({week:'Weekly',biweekly:'Bi-Weekly',month:'Monthly',year:'Yearly'})[period]} estimate · ${Number((visits*weeks).toFixed(2))} visits · ${money(visits?weekly/visits:0)} average per visit`; $('lunchList').innerHTML=items.map(x=>`<div class="lunch-row"><span>${escapeHtml(x.name)} · ${escapeHtml(x.type)}<br>${money(x.price)} × ${x.visits}/week</span><button type="button" data-lunch-edit="${escapeHtml(x.id)}">Edit</button><button type="button" data-lunch-delete="${escapeHtml(x.id)}">Delete</button></div>`).join('');}
  function resetLunch(){lunchEdit=null;$('lunchForm').reset();$('lunchSave').textContent='Add place';$('lunchCancel').hidden=true;}
  async function saveLunch(items){const next={...settings.lunchByScenario,[settings.activeScenarioId]:items};await putRecord('settings',{key:'lunchByScenario',value:next});settings.lunchByScenario=next;renderLunch();}
  document.querySelectorAll('.dashboard-toggle').forEach(button=>button.addEventListener('click',()=>{const expanded=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!expanded));$(button.getAttribute('aria-controls')).hidden=expanded;}));
