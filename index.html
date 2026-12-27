@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.53 — Personal Budget</title>
+<title>UAF 1.1.54 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -681,7 +681,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 #yoyComparePeriod{margin:9px 0 0}
 #yoyGrowthCard .growth-metrics{margin-bottom:6px}
 #yoyGrowthDetails #yoyBars{margin-top:12px}
-/* UAF 1.1.53: one short, viewport-triggered chart reveal; no data changes. */
+/* UAF 1.1.54: one short, viewport-triggered chart reveal; no data changes. */
 .uaf-profile-copyright{margin:22px 0 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
 .uaf-ring-revealing{background:transparent!important;isolation:isolate}
 .donut.uaf-ring-revealing::before,.preview-ring.uaf-ring-revealing::before,.dti-ring.uaf-ring-revealing::after{
@@ -691,10 +691,209 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 }
 .donut.uaf-ring-revealing::after,.preview-ring.uaf-ring-revealing::after,.dti-ring.uaf-ring-revealing::before{z-index:1}
 .dti-ring.uaf-ring-revealing strong{z-index:2}
+/* UAF 1.1.54: approved startup prototype 1.3; isolated from app styling. */
+.uaf-startup-splash {
+  color-scheme: light dark;
+  --page: #f7f8f8; --panel: #ffffff; --ink: #17231e;
+  --muted: #64736d; --line: #dce5e1; --green: #059669;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  .uaf-startup-splash { --page: #0c0f0e; --panel: #181e1b; --ink: #ecf4ef; --muted: #8c9b93; --line: #29342e; }
+}
+  .uaf-startup-splash {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  }
+  .uaf-startup-lockup {
+    position: relative;
+    width: clamp(132px, 42vw, 220px);
+    max-width: 100%;
+    transform: translateY(-58px);
+  }
+  .uaf-startup-logo {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .uaf-startup-logo:focus-visible { outline: 2px solid #059669; outline-offset: 16px; border-radius: 2px; }
+  .uaf-startup-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+  /* Keep the animated logo centered; reserve the wordmark immediately below it. */
+  .uaf-startup-wordmark {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: 0;
+    display: block;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: .06em;
+    line-height: 1.2;
+  }
+  @media (prefers-color-scheme: light) {
+    .uaf-startup-wordmark { color: #52605b; }
+  }
+  .uaf-startup-logo.intro + .uaf-startup-wordmark {
+    animation: uaf-startup-wordmark-in 180ms ease-out 960ms both;
+  }
+  @keyframes uaf-startup-wordmark-in {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-height: 450px) {
+    .uaf-startup-lockup { width: min(clamp(132px, 42vw, 220px), 38vh); }
+  }
+  /* Logo stages share a 0.96-second timeline; rotation stays at -90° until the build is complete. */
+  .uaf-startup-logo.intro { animation: uaf-startup-turn 960ms both; }
+  .uaf-startup-logo .long, .uaf-startup-logo .short { transform-box: fill-box; }
+  .uaf-startup-logo .long.bottom { transform-origin: center top; }
+  .uaf-startup-logo .long.top { transform-origin: center bottom; }
+  .uaf-startup-logo .short.bottom { transform-origin: right center; }
+  .uaf-startup-logo .short.top { transform-origin: left center; }
+  .uaf-startup-logo .curve-guide { stroke-dasharray: 2085 2085; stroke-dashoffset: 0; }
+  .uaf-startup-logo.intro .long { animation: uaf-startup-fill-long 960ms both; }
+  .uaf-startup-logo.intro .curve-guide { animation: uaf-startup-fill-curve 960ms both; }
+  .uaf-startup-logo.intro .short { animation: uaf-startup-fill-short 960ms both; }
+  @keyframes uaf-startup-fill-long {
+    0% { transform: scaleY(0); animation-timing-function: cubic-bezier(.25,.7,.25,1); }
+    15%, 100% { transform: scaleY(1); }
+  }
+  @keyframes uaf-startup-fill-curve {
+    0%, 15% { stroke-dashoffset: 2085; }
+    15% { animation-timing-function: cubic-bezier(.4,0,.2,1); }
+    45%, 100% { stroke-dashoffset: 0; }
+  }
+  @keyframes uaf-startup-fill-short {
+    0%, 45% { transform: scaleX(0); }
+    45% { animation-timing-function: cubic-bezier(.25,.7,.25,1); }
+    55%, 100% { transform: scaleX(1); }
+  }
+  @keyframes uaf-startup-turn {
+    0%, 62.5% { transform: rotate(-90deg); }
+    62.5% { animation-timing-function: cubic-bezier(.4,0,.2,1); }
+    100% { transform: rotate(0deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .uaf-startup-logo.intro, .uaf-startup-logo.intro .long, .uaf-startup-logo.intro .short,
+    .uaf-startup-logo.intro .curve-guide, .uaf-startup-logo.intro + .uaf-startup-wordmark { animation: none; }
+  }
+
+
+  .uaf-startup-splash {
+    position: fixed; inset: 0; z-index: 1000;
+    overflow: auto; background: var(--page);
+    transition: opacity 350ms ease;
+  }
+  .uaf-startup-splash.leaving { opacity: 0; pointer-events: none; }
+  .uaf-startup-splash.leaving .uaf-startup-wordmark, .uaf-startup-splash.leaving .uaf-startup-auth { opacity: 0; transition: opacity 100ms ease; }
+  .uaf-startup-auth {
+    position: absolute; top: calc(100% + 104px);
+    left: 50%; width: min(280px, calc(100vw - 48px));
+    display: grid; gap: 10px;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translate(-50%, 7px);
+    transition: opacity 240ms ease, transform 240ms ease, visibility 240ms;
+  }
+  .uaf-startup-splash.form-ready .uaf-startup-auth {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+  .uaf-startup-password-wrap {
+    display: flex; align-items: center; min-width: 0; height: 46px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+  }
+  .uaf-startup-password-wrap:focus-within { border-color: var(--green); }
+  .uaf-startup-password-wrap input {
+    flex: 1; min-width: 0; height: 100%; padding: 0 4px 0 14px;
+    background: transparent; border: 0; outline: none;
+    color: var(--ink); font-size: 16px;
+  }
+  .uaf-startup-password-wrap input::placeholder { color: var(--muted); }
+  .uaf-startup-visibility {
+    border: 0; background: transparent; color: var(--muted);
+    padding: 0 13px; height: 100%; font-size: 12px; cursor: pointer;
+  }
+  .uaf-startup-unlock {
+    height: 44px; border: 0; border-radius: 12px; background: #047857;
+    color: white; font-size: 14px; font-weight: 600; cursor: pointer;
+    touch-action: manipulation;
+  }
+  .uaf-startup-unlock:active { background: #066647; }
+  .uaf-startup-visibility:focus-visible, .uaf-startup-unlock:focus-visible { outline: 2px solid #34d399; outline-offset: 3px; }
+  @media (max-height: 500px) {
+    .uaf-startup-lockup { transform: translateY(-70px); }
+    .uaf-startup-auth { top: calc(100% + 70px); }
+  }
+
+
+body.uaf-startup-active:not(.uaf-startup-revealing){overflow:hidden}
+body.uaf-startup-active > .app,body.uaf-startup-active > .bottom-nav{
+  opacity:0;pointer-events:none;transition:opacity 350ms ease;
+}
+body.uaf-startup-active.uaf-startup-revealing > .app,body.uaf-startup-active.uaf-startup-revealing > .bottom-nav{opacity:1}
+body.uaf-startup-active .uaf-header-logo{visibility:hidden}
+.uaf-startup-splash{overscroll-behavior:contain}
+@media (prefers-reduced-motion: reduce){
+  .uaf-startup-splash,.uaf-startup-auth,body.uaf-startup-active > .app,body.uaf-startup-active > .bottom-nav{transition:none}
+}
 </style>
 </head>
-<body>
-<main class="app">
+<body class="uaf-startup-active">
+<section id="uafStartup" class="uaf-startup-splash" aria-label="UAF splash screen">
+  <!-- Prototype stays on the finished logo so it can be inspected. Tap to replay. -->
+  <div class="uaf-startup-lockup">
+  <button type="button" class="uaf-startup-logo intro" aria-label="UAF — replay splash animation" id="uafStartupLogo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- A 300-unit-radius guide follows the exact centerline of the S. -->
+        <mask id="curve-fill" x="0" y="0" width="1800" height="1000" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+          <path class="curve-guide" d="M1500 400A300 300 0 0 0 900 400V600A300 300 0 0 1 300 600" fill="none" stroke="white" stroke-width="220" stroke-dasharray="2085 2085"/>
+        </mask>
+      </defs>
+      <!-- In the initial rotation these are the two horizontal bars. -->
+      <rect class="long bottom" x="200" y="0" width="200" height="600" fill="#34D399"/>
+      <rect class="long top" x="1400" y="400" width="200" height="600" fill="#059669"/>
+      <!-- Original, precisely constructed S silhouette; only its reveal is masked. -->
+      <path fill="#34D399" d="M203.137303 650A400 400 0 0 0 1000 600V400A200 200 0 0 1 1393.649167 350H1596.862697A400 400 0 0 0 800 400V600A200 200 0 0 1 406.350833 650Z" mask="url(#curve-fill)"/>
+      <!-- Short strokes fill outwards in synchronized pairs. A one-unit overlap avoids seams. -->
+      <g fill="#34D399">
+        <rect class="short bottom" x="0" y="400" width="201" height="50"/>
+        <rect class="short bottom" x="0" y="550" width="201" height="50"/>
+      </g>
+      <g fill="#059669">
+        <rect class="short top" x="1599" y="400" width="201" height="50"/>
+        <rect class="short top" x="1599" y="550" width="201" height="50"/>
+      </g>
+    </svg>
+  </button>
+  <p class="uaf-startup-wordmark">ULTRA ANALISIS FINANCIERO</p>
+  <form class="uaf-startup-auth" id="uafStartupAuth" aria-label="Demo password screen" inert>
+    <div class="uaf-startup-password-wrap">
+      <input id="uafStartupPassword" type="password" placeholder="Password" aria-label="Password (demo)" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button class="uaf-startup-visibility" id="uafStartupVisibility" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+    </div>
+    <button type="submit" class="uaf-startup-unlock" id="uafStartupUnlock">Unlock</button>
+  </form>
+  </div>
+</section>
+<main class="app" inert aria-hidden="true">
   <div class="topline"><svg class="uaf-header-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-label="UAF logo">
   <g fill="#34D399" style="fill:var(--uaf-primary,#34D399)">
     <path d="M100 0 H200 V300 H0 V275 H100 V225 H0 V200 H100 Z"/>
@@ -914,14 +1113,14 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.53</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.54</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
     <footer class="uaf-profile-copyright">© 2026 Luis Cruz · Personal Tool</footer>
   </section>
 </main>
-<nav class="bottom-nav" aria-label="Main navigation">
+<nav class="bottom-nav" aria-label="Main navigation" inert aria-hidden="true">
   <button class="nav-item active" data-view="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg><span>HOME</span></button>
   <button class="nav-item" data-view="income" type="button"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 9h2M17 15h2"/></svg><span>INCOME</span></button>
   <button class="nav-item" data-view="stats"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20v-7h4v7M10 20V8h4v12M15 20V3h4v17"/></svg><span>STATS</span></button>
@@ -992,6 +1191,119 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
     <button type="button" id="snapshotDelete" hidden>Delete snapshot</button>
   </form>
 </div>
+<script>
+/* UAF 1.1.54: approved startup sequence; dummy visual unlock only. */
+(() => {
+  const splash = document.getElementById('uafStartup');
+  const lockup = splash.querySelector('.uaf-startup-lockup');
+  const logo = document.getElementById('uafStartupLogo');
+  const wordmark = splash.querySelector('.uaf-startup-wordmark');
+  const auth = document.getElementById('uafStartupAuth');
+  const password = document.getElementById('uafStartupPassword');
+  const visibility = document.getElementById('uafStartupVisibility');
+  const unlock = document.getElementById('uafStartupUnlock');
+  const app = document.querySelector('main.app');
+  const nav = document.querySelector('.bottom-nav');
+  const headerLogo = app.querySelector('.uaf-header-logo');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let state = 'intro', introTimer = 0, transitionTimer = 0, dataSettled = false;
+
+  function showPassword(show) {
+    password.type = show ? 'text' : 'password';
+    visibility.textContent = show ? 'Hide' : 'Show';
+    visibility.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    visibility.setAttribute('aria-pressed', String(show));
+  }
+  function startIntro() {
+    clearTimeout(introTimer); clearTimeout(transitionTimer);
+    logo.removeEventListener('transitionend', onLogoEnd);
+    state = 'intro';
+    splash.hidden = false;
+    splash.classList.remove('leaving', 'form-ready');
+    auth.inert = true;
+    password.disabled = true; visibility.disabled = true; unlock.disabled = true;
+    password.value = ''; showPassword(false);
+    logo.disabled = false; logo.removeAttribute('style');
+    logo.setAttribute('aria-label', 'UAF — replay splash animation');
+    lockup.insertBefore(logo, wordmark);
+    logo.classList.remove('intro');
+    void logo.offsetWidth;
+    logo.classList.add('intro');
+    introTimer = setTimeout(() => {
+      if (state !== 'intro') return;
+      state = 'locked';
+      splash.classList.add('form-ready');
+      auth.inert = false;
+      password.disabled = false; visibility.disabled = false; unlock.disabled = false;
+    }, reducedMotion.matches ? 0 : 1140);
+  }
+  function finishTransition() {
+    if (state !== 'moving') return;
+    clearTimeout(transitionTimer);
+    logo.removeEventListener('transitionend', onLogoEnd);
+    // The real, unchanged UAF SVG now occupies the exact measured destination.
+    // Removing the transient animated SVG leaves only the non-interactive header logo.
+    logo.remove();
+    splash.hidden = true;
+    document.body.classList.remove('uaf-startup-active', 'uaf-startup-revealing');
+    for (const el of [app, nav]) {
+      el.inert = false;
+      el.removeAttribute('inert');
+      el.removeAttribute('aria-hidden');
+    }
+    state = 'app';
+    window.dispatchEvent(new Event('uaf:startup-opened'));
+  }
+  function onLogoEnd(event) {
+    if (event.target === logo && (event.propertyName === 'transform' || event.propertyName === '-webkit-transform')) finishTransition();
+  }
+  function enterApp() {
+    if (state !== 'pending' || !dataSettled) return;
+    state = 'moving';
+    const from = logo.getBoundingClientRect();
+    logo.disabled = true;
+    logo.classList.remove('intro');
+    Object.assign(logo.style, {
+      position: 'fixed', left: from.left + 'px', top: from.top + 'px',
+      width: from.width + 'px', height: from.height + 'px',
+      maxWidth: 'none', margin: '0', zIndex: '1001', pointerEvents: 'none',
+      transformOrigin: 'top left', transform: 'translate3d(0,0,0) scale(1)', transition: 'none'
+    });
+    document.body.appendChild(logo);
+    // Reveal the existing layout (still inert) and measure the actual header SVG.
+    document.body.classList.add('uaf-startup-revealing');
+    window.scrollTo(0, 0);
+    const to = headerLogo.getBoundingClientRect();
+    void logo.offsetWidth;
+    splash.classList.add('leaving');
+    if (reducedMotion.matches || !from.width || !from.height || !to.width || !to.height) { finishTransition(); return; }
+    logo.addEventListener('transitionend', onLogoEnd);
+    const dx = to.left - from.left, dy = to.top - from.top;
+    const sx = to.width / from.width, sy = to.height / from.height;
+    logo.style.transition = 'transform 500ms cubic-bezier(.4,0,.2,1)';
+    logo.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + sx + ',' + sy + ')';
+    transitionTimer = setTimeout(finishTransition, 650);
+  }
+  function requestUnlock() {
+    if (state !== 'locked') return;
+    // Dummy authentication: accept even an empty password; never read, store or transmit it.
+    state = 'pending';
+    if (document.activeElement) document.activeElement.blur();
+    password.value = '';
+    auth.inert = true;
+    password.disabled = true; visibility.disabled = true; unlock.disabled = true;
+    logo.disabled = true;
+    enterApp();
+  }
+
+  auth.addEventListener('submit', event => { event.preventDefault(); requestUnlock(); });
+  visibility.addEventListener('click', () => showPassword(password.type === 'password'));
+  logo.addEventListener('click', () => { if (state === 'intro' || state === 'locked') startIntro(); });
+  window.addEventListener('orientationchange', () => { if (state === 'moving') finishTransition(); });
+  window.addEventListener('uaf:startup-data-settled', () => { dataSettled = true; enterApp(); }, {once:true});
+  startIntro();
+})();
+</script>
 <script>
 (() => {
  "use strict";
@@ -1109,14 +1421,14 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
   filter=settings.filter||'all';period='month';
   $('filters').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
   document.querySelectorAll('.period-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.period===period));
-  const initialView=settings.activeView||'home';
-  showView(initialView,true);
+  // The approved startup destination is HOME; leave stored budget data untouched.
+  showView('home',true);
   $('storageStatus').textContent='IndexedDB · local';
   fillCategories();
   refreshScenarios();
   loadSalary();
   render();
-  // Reset to the top after initial rendering (including restored active tab).
+  // Reset to the top when preparing the startup destination.
   scrollPageTo(0);
  }
  const monthTx=()=>transactions.filter(t=>(t.scenarioId||'default')===settings.activeScenarioId);
@@ -2061,7 +2373,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
  });
  $('giftCardDelete').addEventListener('click',async()=>{if(giftBusy||!giftEditId||!confirm('Delete this gift card or reward?'))return;if(await saveGiftCards(giftCards().filter(x=>x.id!==giftEditId)))closeGiftCardEditor()});
 
- initialize().then(()=>window.dispatchEvent(new Event('uaf:initialized'))).catch(err=>{$('storageStatus').textContent='Unavailable';$('txList').innerHTML=`<div class="empty">UAF could not open its local database. ${escapeHtml(err.message)}<br>Try a modern browser and allow local site storage.</div>`;console.error('UAF local database initialization failed:',err)});
+ initialize().then(()=>window.dispatchEvent(new Event('uaf:initialized'))).catch(err=>{$('storageStatus').textContent='Unavailable';$('txList').innerHTML=`<div class="empty">UAF could not open its local database. ${escapeHtml(err.message)}<br>Try a modern browser and allow local site storage.</div>`;console.error('UAF local database initialization failed:',err)}).finally(()=>window.dispatchEvent(new Event('uaf:startup-data-settled')));
 })();
 </script>
 <script>
@@ -2075,7 +2387,7 @@ const observer=new MutationObserver(update);for(const id of ['income','expenses'
 })();
 </script>
 <script>
-/* UAF 1.1.53: display-only motion; does not read or write personal data. */
+/* UAF 1.1.54: display-only motion; does not read or write personal data. */
 (()=>{
  const app=document.querySelector('.app'),nav=document.querySelector('.bottom-nav');
  if(!app||!nav||!('IntersectionObserver' in window)||!('MutationObserver' in window))return;
@@ -2176,7 +2488,9 @@ const observer=new MutationObserver(update);for(const id of ['income','expenses'
   const motionChanged=()=>{if(reduced.matches)for(const el of Array.from(active.keys()))stop(el)};
   if(reduced.addEventListener)reduced.addEventListener('change',motionChanged);else if(reduced.addListener)reduced.addListener(motionChanged);
  }
- window.addEventListener('uaf:initialized',start,{once:true});
+ let initialized=false;
+ window.addEventListener('uaf:initialized',()=>{initialized=true},{once:true});
+ window.addEventListener('uaf:startup-opened',()=>{if(initialized)start()},{once:true});
 })();
 </script>
 </body>
