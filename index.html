@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.48 — Personal Budget</title>
+<title>UAF 1.1.49 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -339,11 +339,17 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 .topline .header-actions{display:flex;align-items:center;gap:8px;flex:none}
 #headerProfileInitial{width:var(--uaf-header-size);height:var(--uaf-header-size);flex:none;border:3px solid #059669;border-radius:50%;background:#000;color:#059669;font-size:21px;font-weight:750;padding:0;display:grid;place-items:center;line-height:1}
 .light-theme #headerProfileInitial{background:#ecfdf5;color:#065f46}
-#headerYearCode{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:21px;font-weight:400;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#headerYearCode{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:21px;font-weight:400;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;max-width:calc(100% - 184px);min-width:0}
+#headerYearCodeValue,#headerYearSubtitle{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#headerYearSubtitle{font-size:10px;font-weight:400;line-height:1.15;color:var(--muted);letter-spacing:.6px}
+#headerYearCodeValue[hidden],#headerYearSubtitle[hidden]{display:none!important}
 .light-theme #headerYearCode{color:var(--text)}
 #headerYearCode[hidden]{display:none!important}
 #scenarioYearCodeForm{margin-top:14px}
-#scenarioYearCodeForm .year-code-row{display:flex;align-items:center;gap:8px}
+#scenarioYearCodeForm .year-code-row{display:flex;align-items:flex-end;gap:8px}
+#scenarioYearCodeForm .year-code-fields{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:8px;min-width:0;flex:1}
+#scenarioYearCodeForm .year-code-fields>div{min-width:0}
+@media(max-width:360px){#scenarioYearCodeForm .year-code-row{flex-wrap:wrap}#scenarioYearCodeForm .year-code-fields{flex-basis:100%}#scenarioYearCodeForm .year-code-row button{width:100%}}
 #scenarioYearCodeForm .year-code-row input{flex:1;min-width:0;width:100%;min-height:44px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;font-weight:700}
 #scenarioYearCodeForm .year-code-row button{flex:none;min-height:44px;border:0;border-radius:10px;padding:10px 14px;background:var(--profile-primary);color:var(--profile-accent);font-size:13px;font-weight:700}
 #scenarioYearCodeStatus{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
@@ -610,6 +616,19 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 .transactions .tx-icon.savings-icon{color:#9b83ed}
 .light-theme .transactions .tx-icon.income-icon{color:#087c60}
 .light-theme .transactions .tx-icon.savings-icon{color:#6745b9}
+/* UAF 1.1.49: account-type color hierarchy only; existing icon geometry remains intact. */
+.retirement-card #retirementSavings{color:#13b887}
+.retirement-card #retirementPension{color:#65bce0}
+.retirement-card .retirement-tile svg{color:var(--alloc-savings)}
+.retirement-card .retirement-tile[data-retirement="401k"] svg{color:var(--alloc-401k)}
+.retirement-card .retirement-tile[data-retirement^="ira-"] svg{color:var(--alloc-ira)}
+.retirement-card .retirement-tile[data-retirement="cds-penfed"] svg{color:var(--alloc-cd)}
+.light-theme .retirement-card #retirementSavings{color:#087c60}
+.light-theme .retirement-card #retirementPension{color:#146e92}
+.light-theme .retirement-card .retirement-tile svg{color:#087e8e}
+.light-theme .retirement-card .retirement-tile[data-retirement="401k"] svg{color:#245eb9}
+.light-theme .retirement-card .retirement-tile[data-retirement^="ira-"] svg{color:#6745b9}
+.light-theme .retirement-card .retirement-tile[data-retirement="cds-penfed"] svg{color:#087c60}
 </style>
 </head>
 <body>
@@ -620,7 +639,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
     <path d="M101.568652 325 A200 200 0 0 0 500 300 V200 A100 100 0 0 1 696.824584 175 H798.431348 A200 200 0 0 0 400 200 V300 A100 100 0 0 1 203.175416 325 Z"/>
   </g>
   <path fill="#059669" style="fill:var(--uaf-secondary,#059669)" d="M700 200 H900 V225 H800 V275 H900 V300 H800 V500 H700 Z"/>
-</svg><span id="headerYearCode" aria-label="Active budget year code" hidden></span><div class="header-actions"><button class="avatar" id="topAddBtn" type="button" aria-label="Switch to light theme" aria-pressed="false" style="background:var(--blue);border:0;color:#fff;font-size:25px;font-weight:300;display:flex;align-items:center;justify-content:center;line-height:1;padding:0">◐</button><button type="button" id="headerProfileInitial" aria-label="Open profile">U</button></div></div>
+</svg><span id="headerYearCode" aria-label="Active budget year code" hidden><span id="headerYearCodeValue" hidden></span><span id="headerYearSubtitle" hidden></span></span><div class="header-actions"><button class="avatar" id="topAddBtn" type="button" aria-label="Switch to light theme" aria-pressed="false" style="background:var(--blue);border:0;color:#fff;font-size:25px;font-weight:300;display:flex;align-items:center;justify-content:center;line-height:1;padding:0">◐</button><button type="button" id="headerProfileInitial" aria-label="Open profile">U</button></div></div>
   <section class="view active" id="homeView">
     <section class="balance-card">
       <div class="eyebrow">Money left over</div><div style="color:#e3edff;font-size:13px;font-weight:700;line-height:1.4;margin-bottom:10px">Surplus (After expenses &amp; savings)</div><div class="balance" id="balance">$0.00</div>
@@ -804,8 +823,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
       <select id="scenarioSelect" aria-label="Budget version"></select>
       <div class="profile-actions"><button id="newScenario" class="profile-primary" type="button" aria-label="Create budget version"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New version</button><button id="renameScenario" class="profile-secondary" type="button" aria-label="Rename budget version"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16z"/></svg>Rename</button></div>
       <form id="scenarioYearCodeForm">
-        <label for="scenarioYearCode" class="profile-label">Year code</label>
-        <div class="year-code-row"><input id="scenarioYearCode" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="2026" autocomplete="off" aria-describedby="scenarioYearCodeStatus"><button type="submit" id="saveScenarioYearCode">Save</button></div>
+        <div class="year-code-row"><div class="year-code-fields"><div><label for="scenarioYearCode" class="profile-label">Year code</label><input id="scenarioYearCode" type="text" maxlength="8" placeholder="2026²" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="scenarioYearCodeStatus"></div><div><label for="scenarioYearSubtitle" class="profile-label">Subtitle (optional)</label><input id="scenarioYearSubtitle" type="text" maxlength="16" placeholder="JUL" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="scenarioYearCodeStatus"></div></div><button type="submit" id="saveScenarioYearCode">Save</button></div>
         <p id="scenarioYearCodeStatus" role="status" hidden></p>
       </form>
     </section>
@@ -831,7 +849,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.48</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.49</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
@@ -1259,24 +1277,29 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
  $('categoryPicker').addEventListener('change',()=>{$('newCategory').value=$('categoryPicker').value;$('newCategoryColor').value='';refreshCategoryColors()});
  async function addCustomCategory(){const editing=$('categoryPicker').value,name=editing||$('newCategory').value.trim(),color=$('newCategoryColor').value;if(!name){alert('Enter a category name.');return}if(['__proto__','constructor','prototype','bills 2'].includes(name.toLowerCase())){alert('That category name cannot be used.');return}if(!editing&&Object.keys(categories).some(n=>n.toLowerCase()===name.toLowerCase())){alert('That category already exists.');return}if(!availableColors(editing).some(([,c])=>c===color)||color===categories[editing]?.color){alert('Choose an unused category color.');return}const category={...(editing?categories[editing]:{icon:'📦',budget:0}),color};try{await putRecord('categories',{name,...category});categories[name]=category;$('categoryPicker').value='';$('newCategory').value='';$('newCategoryColor').value='';fillCategories();render();alert(editing?'Category color updated.':'Category added successfully.')}catch(err){alert('Could not save category: '+err.message)}}
  function refreshScenarios(){const select=$('scenarioSelect');select.innerHTML=settings.scenarios.map(x=>`<option value="${escapeHtml(x.id)}">${escapeHtml(x.name)}</option>`).join('');select.value=settings.activeScenarioId;refreshYearCode();renderScenarioComparison()}
- // Optional four-digit year code belongs to each budget version.
- function validYearCode(value){return typeof value==='string'&&(value===''||/^[0-9]{4}$/.test(value))}
+ // Optional year code and subtitle belong to each budget version.
+ function validHeaderText(value,max){return typeof value==='string'&&value.length<=max&&value===value.trim()&&!/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/.test(value)}
+ function validYearCode(value){return validHeaderText(value,8)}
+ function validYearSubtitle(value){return validHeaderText(value,16)}
  function scenarioYearCode(id){const code=settings.scenarios?.find(s=>s.id===id)?.yearCode;return validYearCode(code)?code:''}
+ function scenarioYearSubtitle(id){const subtitle=settings.scenarios?.find(s=>s.id===id)?.yearSubtitle;return validYearSubtitle(subtitle)?subtitle:''}
  function refreshYearCode(){
-  const code=scenarioYearCode(settings.activeScenarioId);
-  $('headerYearCode').textContent=code;$('headerYearCode').hidden=!code;
-  $('scenarioYearCode').value=code;$('scenarioYearCodeStatus').hidden=true;$('scenarioYearCodeStatus').textContent='';
+  const code=scenarioYearCode(settings.activeScenarioId),subtitle=scenarioYearSubtitle(settings.activeScenarioId),label=[code,subtitle].filter(Boolean).join(' · ');
+  $('headerYearCodeValue').textContent=code;$('headerYearCodeValue').hidden=!code;
+  $('headerYearSubtitle').textContent=subtitle;$('headerYearSubtitle').hidden=!subtitle;
+  $('headerYearCode').hidden=!label;$('headerYearCode').title=label;$('headerYearCode').setAttribute('aria-label',label?'Active budget: '+label:'Active budget year code');
+  $('scenarioYearCode').value=code;$('scenarioYearSubtitle').value=subtitle;$('scenarioYearCodeStatus').hidden=true;$('scenarioYearCodeStatus').textContent='';
  }
  let yearCodeBusy=false;
  $('scenarioYearCodeForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!db||yearCodeBusy||scenarioCreateBusy)return;
-  const code=$('scenarioYearCode').value.trim(),id=settings.activeScenarioId,status=$('scenarioYearCodeStatus');
-  if(!validYearCode(code)){status.textContent='Enter four digits, or leave blank to remove the code.';status.hidden=false;return}
+  const code=$('scenarioYearCode').value.trim(),subtitle=$('scenarioYearSubtitle').value.trim(),id=settings.activeScenarioId,status=$('scenarioYearCodeStatus');
+  if(!validYearCode(code)||!validYearSubtitle(subtitle)){status.textContent='Use up to 8 characters for the year code and 16 for the subtitle, without line breaks.';status.hidden=false;return}
   if(!settings.scenarios.some(s=>s.id===id))return;
-  const next=settings.scenarios.map(s=>s.id===id?{...s,yearCode:code}:s);
-  const controls=['scenarioSelect','newScenario','renameScenario','scenarioYearCode','saveScenarioYearCode'].map($);
+  const next=settings.scenarios.map(s=>s.id===id?{...s,yearCode:code,yearSubtitle:subtitle}:s);
+  const controls=['scenarioSelect','newScenario','renameScenario','scenarioYearCode','scenarioYearSubtitle','saveScenarioYearCode'].map($);
   const disabled=controls.map(c=>c.disabled);controls.forEach(c=>c.disabled=true);yearCodeBusy=true;
-  try{await putRecord('settings',{key:'scenarios',value:next});settings.scenarios=next;refreshYearCode();status.textContent=code?'Year code saved.':'Year code removed.';status.hidden=false}
+  try{await putRecord('settings',{key:'scenarios',value:next});settings.scenarios=next;refreshYearCode();status.textContent=code||subtitle?'Budget header saved.':'Budget header cleared.';status.hidden=false}
   catch(err){status.textContent='Could not save year code: '+err.message;status.hidden=false}
   finally{yearCodeBusy=false;controls.forEach((c,i)=>c.disabled=disabled[i])}
  });
@@ -1318,7 +1341,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
  }
  function closeScenarioCreate(){if(scenarioCreateBusy)return;$('scenarioCreateModal').classList.remove('show');$('newScenario').focus()}
  function makeScenarioCopy(name,sourceId,id){
-  const copied=[],idMap=new Map(),next={...settings,scenarios:[...settings.scenarios,{id,name,yearCode:scenarioYearCode(sourceId)}],activeScenarioId:id};
+  const copied=[],idMap=new Map(),next={...settings,scenarios:[...settings.scenarios,{id,name,yearCode:scenarioYearCode(sourceId),yearSubtitle:scenarioYearSubtitle(sourceId)}],activeScenarioId:id};
   const uid=()=>globalThis.crypto?.randomUUID?.()||'copy-'+Date.now()+'-'+Math.random().toString(36).slice(2);
   const setMap=(key,value)=>{next[key]={...(settings[key]||{}),[id]:value}};
   if(sourceId){
@@ -1448,7 +1471,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'netWorthByScenario')&&!validNetWorthMap(parsed.settings.netWorthByScenario))throw new Error('The backup contains invalid net worth inputs.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'giftCards')&&!validGiftCardList(parsed.settings.giftCards))throw new Error('The backup contains invalid gift cards or rewards.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'financialGoals')&&!validGoalList(parsed.settings.financialGoals))throw new Error('The backup contains invalid financial goals.');
-   if(parsed.settings.scenarios!==undefined&&(!Array.isArray(parsed.settings.scenarios)||!parsed.settings.scenarios.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&(x.yearCode===undefined||validYearCode(x.yearCode)))||new Set(parsed.settings.scenarios.map(x=>x.id)).size!==parsed.settings.scenarios.length))throw new Error('The backup contains invalid budget versions.');
+   if(parsed.settings.scenarios!==undefined&&(!Array.isArray(parsed.settings.scenarios)||!parsed.settings.scenarios.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&(x.yearCode===undefined||validYearCode(x.yearCode))&&(x.yearSubtitle===undefined||validYearSubtitle(x.yearSubtitle)))||new Set(parsed.settings.scenarios.map(x=>x.id)).size!==parsed.settings.scenarios.length))throw new Error('The backup contains invalid budget versions.');
    if(!confirm('Import '+parsed.transactions.length+' transactions and replace ALL the data currently stored in this browser?'))return;
    const previous={transactions,categories,settings};
    transactions=parsed.transactions;categories={...structuredCloneSafe(defaultCategories),...parsed.categories};settings=parsed.settings;
