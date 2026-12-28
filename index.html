@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.54 — Personal Budget</title>
+<title>UAF 1.1.55 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -326,6 +326,15 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 #creditCardStack .credit-chip::before{content:"";position:absolute;inset:7px -1px;border-top:1px solid #62798b;border-bottom:1px solid #62798b}
 #creditCardStack .credit-chip::after{content:"";position:absolute;inset:-1px 11px;border-left:1px solid #62798b;border-right:1px solid #62798b;border-radius:3px;background:#c7d3dd}
 #creditCardsCard .credit-add{display:block;width:100%;min-height:44px;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:14px;font-weight:700}
+#creditCardStack .credit-name{font-size:14px;line-height:18px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#creditCardStack .credit-virtual:last-child .credit-name{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#creditCardStack .credit-brand-row{display:flex;gap:7px;align-items:center;min-width:0}
+#creditCardStack .credit-brand-row .credit-ending{flex:none;letter-spacing:.4px;font-size:12px}
+#creditCardStack .credit-brand-row .credit-brand{font-size:13px;line-height:20px}
+#creditCardStack .credit-brand-row .visa{font-size:17px}
+#creditCardStack .credit-symbol svg{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+#creditCardStack .credit-brand-row .mastercard{font-size:0}
+#creditCardStack .credit-brand-row .credit-circles{margin:0;vertical-align:middle}
 #creditCardModal [hidden]{display:none!important}
 #creditCardModal input[type=color]{height:48px;padding:6px;cursor:pointer}
 #creditCardModal .credit-presets{display:flex;gap:10px;margin-bottom:14px}
@@ -681,7 +690,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 #yoyComparePeriod{margin:9px 0 0}
 #yoyGrowthCard .growth-metrics{margin-bottom:6px}
 #yoyGrowthDetails #yoyBars{margin-top:12px}
-/* UAF 1.1.54: one short, viewport-triggered chart reveal; no data changes. */
+/* UAF 1.1.55: one short, viewport-triggered chart reveal; no data changes. */
 .uaf-profile-copyright{margin:22px 0 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
 .uaf-ring-revealing{background:transparent!important;isolation:isolate}
 .donut.uaf-ring-revealing::before,.preview-ring.uaf-ring-revealing::before,.dti-ring.uaf-ring-revealing::after{
@@ -691,7 +700,7 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 }
 .donut.uaf-ring-revealing::after,.preview-ring.uaf-ring-revealing::after,.dti-ring.uaf-ring-revealing::before{z-index:1}
 .dti-ring.uaf-ring-revealing strong{z-index:2}
-/* UAF 1.1.54: approved startup prototype 1.3; isolated from app styling. */
+/* UAF 1.1.55: approved startup prototype 1.3; isolated from app styling. */
 .uaf-startup-splash {
   color-scheme: light dark;
   --page: #f7f8f8; --panel: #ffffff; --ink: #17231e;
@@ -1113,7 +1122,7 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.54</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.55</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
@@ -1145,7 +1154,8 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
 <div class="modal-backdrop" id="creditCardModal" role="dialog" aria-modal="true" aria-labelledby="creditCardModalTitle">
   <form class="modal" id="creditCardForm">
     <div class="modal-head"><h2 id="creditCardModalTitle">Add credit card</h2><button class="close" id="creditCardClose" type="button" aria-label="Close">×</button></div>
-    <div class="field"><label for="creditCardBrand">Card brand</label><input id="creditCardBrand" type="text" list="creditCardBrands" maxlength="24" required placeholder="VISA, Mastercard, Chase…" autocomplete="off"><datalist id="creditCardBrands"><option value="VISA"></option><option value="Prime Visa"></option><option value="MASTERCARD"></option><option value="CHASE"></option><option value=" CARD"></option><option value="AMERICAN EXPRESS"></option><option value="DISCOVER"></option></datalist></div>
+    <div class="field"><label for="creditCardName">Card name</label><input id="creditCardName" type="text" maxlength="80" placeholder="Citi | Costco Anywhere Visa" autocomplete="off"></div>
+    <div class="field"><label for="creditCardBrand">Card brand</label><input id="creditCardBrand" type="text" list="creditCardBrands" maxlength="24" required placeholder="VISA, Mastercard, Chase…" autocomplete="off"><datalist id="creditCardBrands"><option value="VISA"></option><option value="Prime Visa"></option><option value="MASTERCARD"></option><option value="CHASE"></option><option value="Apple Card"></option><option value="AMERICAN EXPRESS"></option><option value="DISCOVER"></option></datalist></div>
     <div class="field"><label for="creditCardEnding">Last four digits</label><input id="creditCardEnding" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="0000" autocomplete="off"></div>
     <div class="field"><label for="creditCardLimit">Credit limit ($)</label><input id="creditCardLimit" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" required placeholder="0.00"></div>
     <div class="field"><label for="creditCardColor">Card color</label><input id="creditCardColor" type="color" value="#07946b"></div>
@@ -1192,7 +1202,7 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
   </form>
 </div>
 <script>
-/* UAF 1.1.54: approved startup sequence; dummy visual unlock only. */
+/* UAF 1.1.55: approved startup sequence; dummy visual unlock only. */
 (() => {
   const splash = document.getElementById('uafStartup');
   const lockup = splash.querySelector('.uaf-startup-lockup');
@@ -2040,7 +2050,7 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
  // Credit cards: account-level local settings, independent of budget scenarios and periods.
  const creditPalette=['#07946b','#44494e','#277bad'];
  let editingCreditCard=null,creditCardBusy=false;
- function validCreditCard(c){return c&&typeof c.id==='string'&&c.id.length>0&&typeof c.brand==='string'&&c.brand.trim().length>0&&c.brand.length<=24&&typeof c.ending==='string'&&/^[0-9]{4}$/.test(c.ending)&&Number.isFinite(c.limit)&&c.limit>=0&&c.limit<=999999999.99&&typeof c.color==='string'&&/^#[0-9a-f]{6}$/i.test(c.color)}
+ function validCreditCard(c){return c&&typeof c.id==='string'&&c.id.length>0&&(c.name===undefined||(typeof c.name==='string'&&c.name.length<=80))&&typeof c.brand==='string'&&c.brand.trim().length>0&&c.brand.length<=24&&typeof c.ending==='string'&&/^[0-9]{4}$/.test(c.ending)&&Number.isFinite(c.limit)&&c.limit>=0&&c.limit<=999999999.99&&typeof c.color==='string'&&/^#[0-9a-f]{6}$/i.test(c.color)}
  function validCreditCardList(list){return Array.isArray(list)&&list.every(validCreditCard)&&new Set(list.map(c=>c.id)).size===list.length}
  function creditCards(){return validCreditCardList(settings.creditCards)?settings.creditCards:[]}
  function creditColorStyle(color){
@@ -2056,7 +2066,7 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
   $('creditCardsTotal').textContent=money(total);$('creditCardCount').textContent=cards.length+' '+(cards.length===1?'card':'cards');
   stack.replaceChildren();
   for(const card of cards){
-   const b=document.createElement('button');b.type='button';b.className='credit-virtual';b.dataset.creditId=card.id;b.setAttribute('aria-label','Edit '+card.brand+' ending in '+card.ending+', credit limit '+money(card.limit));
+   const b=document.createElement('button');b.type='button';b.className='credit-virtual';b.dataset.creditId=card.id;b.setAttribute('aria-label','Edit '+(card.name?card.name+', ':'')+card.brand+' ending in '+card.ending+', credit limit '+money(card.limit));
    const style=creditColorStyle(card.color);b.style.background=style.background;b.style.color=style.text;
    const face=document.createElement('span');face.className='credit-face';
    const identity=document.createElement('span');identity.className='credit-identity';
@@ -2065,8 +2075,19 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
    if(brandKey==='VISA')brand.classList.add('visa');
    if(brandKey==='PRIME VISA')brand.classList.add('prime-visa');
    if(brandKey.replace(/\s/g,'')==='MASTERCARD'){brand.classList.add('mastercard');const circles=document.createElement('span');circles.className='credit-circles';circles.setAttribute('aria-hidden','true');brand.append(circles)}
-   brand.append(document.createTextNode(brandKey.replace(/\s/g,'')==='MASTERCARD'?'Mastercard':card.brand));
-   const ending=document.createElement('span');ending.className='credit-ending';ending.textContent='•••• '+card.ending;identity.append(brand,ending);
+   const apple=brandKey==='APPLE CARD'||brandKey===' CARD'||brandKey==='APPLE';
+   if(apple||brandKey==='CHASE'){
+    const icon=document.createElement('span');icon.className='credit-symbol';icon.setAttribute('aria-hidden','true');
+    icon.innerHTML=apple?'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 7C12 4 14 1 18 1C18 4 16 7 12 7ZM12 9C8 6 3 7 3 13C3 17 6 23 9 23Q12 21 15 23C18 23 20 19 21 16Q15 13 20 9Q17 6 12 9Z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 1H16L22 7H8Z M23 8V16L17 22V8Z M16 23H8L2 17H16Z M1 16V8L7 2V16Z"/></svg>';
+    brand.append(icon);
+   }
+   const brandLabel=apple?'Card':brandKey==='CHASE'?'CHASE':brandKey==='VISA'?'VISA':brandKey==='PRIME VISA'?'Prime VISA':brandKey.replace(/\s/g,'')==='MASTERCARD'?'Mastercard':card.brand;
+   brand.append(document.createTextNode(brandLabel));
+   const ending=document.createElement('span');ending.className='credit-ending';ending.textContent='•••• '+card.ending;if(card.name){
+    const name=document.createElement('span');name.className='credit-name';name.textContent=card.name;
+    const line=document.createElement('span');line.className='credit-brand-row';line.append(brand,ending);
+    identity.append(name,line);
+   }else identity.append(brand,ending);
    const limit=document.createElement('span');limit.className='credit-limit';const label=document.createElement('span');label.className='credit-limit-label';label.textContent='Credit limit';const amount=document.createElement('strong');amount.textContent=money(card.limit);if(amount.textContent.length>10)amount.className='long-limit';limit.append(label,amount);
    face.append(identity,limit);
    const pattern=document.createElement('span');pattern.className='credit-pattern';pattern.setAttribute('aria-hidden','true');
@@ -2082,6 +2103,7 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
   const cards=creditCards(),card=cards.find(c=>c.id===id);
   editingCreditCard=card?card.id:null;
   $('creditCardForm').reset();$('creditCardModalTitle').textContent=card?'Edit credit card':'Add credit card';
+  $('creditCardName').value=card?.name||'';
   $('creditCardBrand').value=card?card.brand:'';
   $('creditCardEnding').value=card?card.ending:'';
   $('creditCardLimit').value=card?card.limit:'';
@@ -2104,7 +2126,7 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
  $('creditCardForm').addEventListener('submit',async e=>{
   e.preventDefault();if(creditCardBusy)return;
   const brand=$('creditCardBrand').value.trim(),ending=$('creditCardEnding').value,limit=Number($('creditCardLimit').value),color=$('creditCardColor').value;
-  const card={id:editingCreditCard||globalThis.crypto?.randomUUID?.()||'credit-'+Date.now()+'-'+Math.random().toString(36).slice(2),brand,ending,limit:Math.round(limit*100)/100,color};
+  const card={id:editingCreditCard||globalThis.crypto?.randomUUID?.()||'credit-'+Date.now()+'-'+Math.random().toString(36).slice(2),name:$('creditCardName').value.trim(),brand,ending,limit:Math.round(limit*100)/100,color};
   if(!$('creditCardLimit').value.trim()||!validCreditCard(card)){alert('Enter a card brand, four digits and a valid credit limit.');return}
   const cards=creditCards(),next=editingCreditCard?cards.map(c=>c.id===editingCreditCard?card:c):[...cards,card];
   if(await saveCreditCards(next)){editingCreditCard=card.id;closeCreditCard()}
@@ -2387,7 +2409,7 @@ const observer=new MutationObserver(update);for(const id of ['income','expenses'
 })();
 </script>
 <script>
-/* UAF 1.1.54: display-only motion; does not read or write personal data. */
+/* UAF 1.1.55: display-only motion; does not read or write personal data. */
 (()=>{
  const app=document.querySelector('.app'),nav=document.querySelector('.bottom-nav');
  if(!app||!nav||!('IntersectionObserver' in window)||!('MutationObserver' in window))return;
