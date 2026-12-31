@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.60 — Personal Budget</title>
+<title>UAF 1.1.61 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -480,6 +480,18 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 @media(max-width:360px){.wealth-heading{flex-wrap:wrap}.wealth-values strong{font-size:14px}}
 </style>
 <style>
+/* UAF 1.1.61: named records, scoped to Net Worth and DTI. */
+#netWorthCard .named-record-editor,#dtiCard .named-record-editor{border-top:1px solid var(--line);padding-top:10px;margin:12px 0}
+#netWorthCard .named-record-editor h3,#dtiCard .named-record-editor h3{font-size:13px;margin:0 0 8px}
+.named-record-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) auto;align-items:end;gap:6px;margin:8px 0}
+.named-record-row label{display:grid;gap:4px;font-size:11px;color:var(--muted);min-width:0}
+.named-record-row input{width:100%;min-width:0;box-sizing:border-box;font-size:16px;padding:8px 6px;min-height:44px}
+.named-record-row button{min-width:44px;padding:4px;font-size:20px}
+.named-record-summary{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-size:11px;color:var(--muted)}
+.named-record-summary h3{font-size:11px;margin:7px 0 4px}
+.named-record-summary .record-line{display:flex;justify-content:space-between;gap:10px;margin:4px 0;overflow-wrap:anywhere}
+.named-record-summary .record-line span:first-child{min-width:0}
+.named-record-summary .record-line strong{flex:none;color:var(--text);font-variant-numeric:tabular-nums}
 /* UAF 1.1.48: Savings Rate in the existing Net Worth dashboard. */
 .net-worth-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
 .net-worth-heading h2{min-width:0}
@@ -1054,7 +1066,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
     </section>
     </div>
     
-    <section class="card preview-card" id="dtiCard"><h2>Debt-to-Income (DTI) Ratio</h2><div class="dti-layout"><div class="dti-ring" id="dtiRing"><strong id="dtiPercent">—</strong></div><div class="composition-legend"><div><span class="dot" style="background:#0079ad"></span> Monthly debt <strong id="dtiDebt">—</strong></div><div><span class="dot" style="background:#80c9df"></span> Gross monthly income <strong id="dtiGross">$0.00</strong></div></div></div><p class="subtle">Monthly debt payments ÷ gross monthly income × 100. Around 36% or below is generally favorable; 37–43% is elevated; above 43% may limit borrowing. Lender limits vary.</p><details><summary>Choose recurring debt payments</summary><p class="subtle">Select only loan, mortgage and required credit payments already recorded as expenses. Do not select ordinary bills or savings. Save an empty selection to confirm no debt.</p><div id="dtiChoices"></div><button type="button" class="save-btn" id="dtiSave">Save debt selection</button></details><p class="subtle" id="dtiStatus"></p></section>
+    <section class="card preview-card" id="dtiCard"><h2>Debt-to-Income (DTI) Ratio</h2><div class="dti-layout"><div class="dti-ring" id="dtiRing"><strong id="dtiPercent">—</strong></div><div class="composition-legend"><div><span class="dot" style="background:#0079ad"></span> Monthly debt <strong id="dtiDebt">—</strong></div><div><span class="dot" style="background:#80c9df"></span> Gross monthly income <strong id="dtiGross">$0.00</strong></div></div></div><p class="subtle">Monthly debt payments ÷ gross monthly income × 100. UAF rating: ≤25% Excellent · >25–36% Good · >36–43% Fair · >43% Bad. App-defined guide; lender limits vary.</p><details><summary>Choose recurring debt payments</summary><p class="subtle">Select only loan, mortgage and required credit payments already recorded as expenses. Do not select ordinary bills or savings. Save with no selected or custom payments to confirm no debt.</p><div id="dtiChoices"></div><div class="named-record-editor"><h3>Custom monthly debt payments</h3><p class="health-note">Add required monthly payments not already selected above. Do not count the same debt payment twice.</p><div id="dtiCustomRows"></div><button type="button" class="wealth-add" data-add-named="dtiCustomRows">+ Add custom payment</button></div><button type="button" class="save-btn" id="dtiSave">Save debt selection</button></details><p class="health-status" id="dtiStatus" aria-live="polite"></p></section>
     <section class="card" id="creditCardsCard" aria-labelledby="creditCardsTitle">
       <div class="credit-heading"><h2 id="creditCardsTitle"><button type="button" class="dashboard-toggle" id="creditCardsToggle" aria-expanded="false" aria-controls="creditCardsBody"><span>Credit Cards</span><span class="credit-heading-right"><span id="creditCardCount">0 cards</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h2></div>
       <div class="credit-total-label">Total credit limit</div><div class="credit-total-row"><div id="creditCardsTotal" aria-live="polite">$0.00</div><button type="button" id="creditCardShuffle" disabled aria-label="Bring next card to front" title="Next card"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2c6 0 7 12 14 12h2m-4-4 4 4-4 4M3 18h2c2 0 3.5-1.4 5-3.6M14 8.8C15.6 6.8 17 6 19 6h2m-4-4 4 4-4 4"/></svg></button></div>
@@ -1108,9 +1120,13 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
       <div class="wealth-values"><div><small>Total assets</small><strong id="netWorthAssets">—</strong></div><div><small>Total liabilities</small><strong id="netWorthDebts">—</strong></div></div>
       <p class="health-note">Net worth = what you own − what you owe. Savings and retirement balances are included automatically. Credit limits are not debts.</p><p class="health-note" id="netWorthRateNote">Savings rate = (recorded savings + employee/employer 401(k) contributions) ÷ (paycheck + employee/employer 401(k) contributions) × 100. Excludes unallocated surplus. 20% is a flexible budgeting benchmark.</p>
       <details id="netWorthDetails" class="wealth-editor"><summary>Edit other assets &amp; liabilities</summary>
-        <p class="health-note">Active budget version only. Enter current values not already counted in UAF, and total outstanding debt (not monthly payments). Enter 0 if none.</p>
-        <form id="netWorthForm"><div class="field"><label for="netWorthOther">Other assets ($)</label><input id="netWorthOther" type="number" min="0" max="10000000000" step="0.01" required placeholder="Home, vehicle, other accounts"></div><div class="field"><label for="netWorthLiability">Outstanding liabilities ($)</label><input id="netWorthLiability" type="number" min="0" max="10000000000" step="0.01" required placeholder="Mortgage, loans, card balances"></div><button class="save-btn" type="submit" id="netWorthSave">Save net worth inputs</button></form>
-      </details><p class="health-note">UAF equity guide (net worth ÷ assets): ≥50% excellent, ≥25% good, 0–&lt;25% fair, negative bad. This is not a universal financial-health score.</p></div>
+        <p class="health-note">Active budget version only. Other assets are optional; add only values not already counted in UAF. Liabilities are outstanding balances, not monthly payments. Save empty lists to confirm none.</p>
+        <form id="netWorthForm">
+          <div class="named-record-editor"><h3>Other assets (optional)</h3><div id="netWorthOtherRows"></div><button type="button" class="wealth-add" data-add-named="netWorthOtherRows">+ Add asset</button></div>
+          <div class="named-record-editor"><h3>Outstanding liabilities</h3><div id="netWorthDebtRows"></div><button type="button" class="wealth-add" data-add-named="netWorthDebtRows">+ Add liability</button></div>
+          <button class="save-btn" type="submit" id="netWorthSave">Save net worth inputs</button>
+        </form>
+      </details><p class="health-note">UAF equity guide (net worth ÷ assets): ≥50% excellent, ≥25% good, 0–&lt;25% fair, negative bad. This is not a universal financial-health score.</p><div class="named-record-summary" id="netWorthRecords"></div></div>
     </section>
     <section class="card allocation-expanded" id="accumulatedBalanceCard"><h2><button type="button" class="dashboard-toggle" id="accumulatedToggle" aria-expanded="true" aria-controls="accumulatedDetails">Total accumulated balance<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="accumulated-total-row"><div id="accumulatedBalanceTotal">$0.00</div><button id="captureAccumulatedSnapshot" type="button" aria-label="Capture financial snapshot" title="Capture financial snapshot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13.5" r="4"/></svg></button></div><div class="allocation" id="balanceAllocation"></div><div id="accumulatedDetails"><p class="subtle">Current savings and retirement balances · independent of budget time period.</p></div><p id="snapshotCaptureStatus" class="subtle" role="status" hidden></p></section>
     </div>
@@ -1212,7 +1228,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.60</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.61</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
@@ -1701,8 +1717,18 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   $('transactionOutgoingBar').setAttribute('aria-label',expenses>0?'Living expenses '+livingShare.toFixed(1)+' percent; savings contributions '+savingsShare.toFixed(1)+' percent':'No outgoing transactions');
  }
  function paintComposition(ring,legend,rows){const total=rows.reduce((n,r)=>n+Math.max(0,r[1]),0);let pos=0;const stops=rows.filter(r=>r[1]>0).map(r=>{const start=pos;pos+=r[1]/total*100;return `${r[2]} ${start}% ${pos}%`});$(ring).style.background=stops.length?`conic-gradient(${stops.join(',')})`:'#77777744';$(legend).innerHTML=rows.map(([name,value,color])=>`<div class="legend-item"><span class="dot" style="background:${color}"></span><span>${escapeHtml(name)} · ${total?(value/total*100).toFixed(1):'0.0'}%</span><strong>${money(value)}</strong></div>`).join('');return total;}
- function renderDTI(){const v=committedSalary(),gross=v.gross*v.periods,items=monthTx().filter(t=>t.type==='expense'&&allocation(t)!=='savings'),saved=settings.dtiByScenario?.[settings.activeScenarioId],configured=Array.isArray(saved),selected=new Set(configured?saved:[]),debt=items.filter(t=>selected.has(t.id)).reduce((n,t)=>n+monthlyAmount(t),0),valid=configured&&gross>0,pct=valid?debt/gross*100:0,arc=Math.min(100,Math.max(0,pct));$('dtiGross').textContent=money(gross);$('dtiDebt').textContent=configured?money(debt):'—';$('dtiPercent').textContent=valid?pct.toFixed(1)+'%':'—';$('dtiRing').style.background=valid?`conic-gradient(#0079ad 0 ${arc}%,#80c9df ${arc}% 100%)`:'#77777744';$('dtiChoices').innerHTML=items.map(t=>`<label><input type="checkbox" value="${escapeHtml(t.id)}" ${selected.has(t.id)?'checked':''}><span>${escapeHtml(t.title)} · ${money(monthlyAmount(t))}/mo</span></label>`).join('')||'<p class="subtle">No expense transactions recorded.</p>';$('dtiStatus').textContent=!configured?'Debt selection not configured.':!gross?'Save salary to calculate DTI.':pct<=36?'Generally favorable range.':pct<=43?'Elevated range.':'High debt-to-income ratio.';}
- $('dtiSave').addEventListener('click',async()=>{const ids=[...$('dtiChoices').querySelectorAll('input:checked')].map(x=>x.value),next={...settings.dtiByScenario,[settings.activeScenarioId]:ids};try{await persistSetting('dtiByScenario',next);settings.dtiByScenario=next;renderDTI()}catch(e){alert('Could not save debt selection: '+e.message)}});
+ let dtiFormScenario=null,dtiFormEntry=null,dtiBusy=false;
+ function dtiCustomRecords(){const x=settings.dtiCustomByScenario?.[settings.activeScenarioId];return validNamedRecords(x)?x:null}
+ function dtiRating(pct){return pct<=25?'excellent':pct<=36?'good':pct<=43?'fair':'bad'}
+ function renderDTI(){const v=committedSalary(),gross=v.gross*v.periods,items=monthTx().filter(t=>t.type==='expense'&&allocation(t)!=='savings'),saved=settings.dtiByScenario?.[settings.activeScenarioId],custom=dtiCustomRecords(),configured=Array.isArray(saved)||custom!==null,selected=new Set(Array.isArray(saved)?saved:[]),debt=items.filter(t=>selected.has(t.id)).reduce((n,t)=>n+monthlyAmount(t),0)+namedTotal(custom||[])/100,valid=configured&&gross>0,pct=valid?debt/gross*100:0,arc=Math.min(100,Math.max(0,pct));$('dtiGross').textContent=money(gross);$('dtiDebt').textContent=configured?money(debt):'—';$('dtiPercent').textContent=valid?pct.toFixed(1)+'%':'—';$('dtiRing').style.background=valid?`conic-gradient(#0079ad 0 ${arc}%,#80c9df ${arc}% 100%)`:'#77777744';$('dtiChoices').innerHTML=items.map(t=>`<label><input type="checkbox" value="${escapeHtml(t.id)}" ${selected.has(t.id)?'checked':''}><span>${escapeHtml(t.title)} · ${money(monthlyAmount(t))}/mo</span></label>`).join('')||'<p class="subtle">No expense transactions recorded.</p>';const rating=valid?dtiRating(pct):'unrated';healthText('dtiStatus',rating,!configured?'Debt selection not configured.':!valid?'Save salary to calculate DTI.':healthNames[rating]+' - '+pct.toFixed(1)+'%');if(dtiFormScenario!==settings.activeScenarioId||dtiFormEntry!==custom){dtiFormScenario=settings.activeScenarioId;dtiFormEntry=custom;showNamedRows('dtiCustomRows',custom||[])}}
+ $('dtiSave').addEventListener('click',async()=>{
+  if(!db||dtiBusy)return;
+  const custom=readNamedRows('dtiCustomRows');if(!custom){alert('Enter a name and valid monthly amount for each custom payment, or remove unused rows.');return}
+  const scenario=settings.activeScenarioId,ids=[...$('dtiChoices').querySelectorAll('input:checked')].map(x=>x.value),next={...settings.dtiByScenario,[scenario]:ids},nextCustom={...settings.dtiCustomByScenario,[scenario]:custom};
+  dtiBusy=true;$('dtiSave').disabled=true;
+  try{const tx=db.transaction(['settings'],'readwrite'),ss=tx.objectStore('settings');ss.put({key:'dtiByScenario',value:next});ss.put({key:'dtiCustomByScenario',value:nextCustom});await transactionDone(tx);settings.dtiByScenario=next;settings.dtiCustomByScenario=nextCustom;renderDTI()}
+  catch(e){alert('Could not save debt selection: '+e.message)}finally{dtiBusy=false;$('dtiSave').disabled=false}
+ });
  $('spendingModes').addEventListener('click',e=>{const b=e.target.closest('[data-spending-mode]');if(!b)return;spendingMode=b.dataset.spendingMode;for(const x of $('spendingModes').querySelectorAll('button')){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))}render()});
  function netCashFlowForPeriod(v,factor){return takeHomeForPeriod(v,factor)-groupTotal('essential')*factor-groupTotal('nonessential')*factor;}
  function renderBudget(){const v=committedSalary(),factor=periodFactor(period),scale=v.periods*factor,arr=monthTx(),summaryStat=(label,value,cls='',id='')=>`<div class="stat ${cls}"><small>${label}</small><strong${id?' id="'+id+'"':''}>${money(value)}</strong></div>`;
@@ -1846,7 +1872,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   const setMap=(key,value)=>{next[key]={...(settings[key]||{}),[id]:value}};
   if(sourceId){
    for(const t of transactions.filter(t=>(t.scenarioId||'default')===sourceId)){const copy={...structuredCloneSafe(t),id:uid(),scenarioId:id};idMap.set(t.id,copy.id);copied.push(copy)}
-   for(const key of ['salaryByScenario','retirementByScenario','lunchByScenario','netWorthByScenario'])if(settings[key]?.[sourceId]!==undefined)setMap(key,structuredCloneSafe(settings[key][sourceId]));
+   for(const key of ['salaryByScenario','retirementByScenario','lunchByScenario','netWorthByScenario','dtiCustomByScenario'])if(settings[key]?.[sourceId]!==undefined)setMap(key,structuredCloneSafe(settings[key][sourceId]));
    const salaryId=idMap.get(settings.salaryTransactionIds?.[sourceId]);if(salaryId)setMap('salaryTransactionIds',salaryId);
    if(Array.isArray(settings.dtiByScenario?.[sourceId]))setMap('dtiByScenario',settings.dtiByScenario[sourceId].map(x=>idMap.get(x)).filter(Boolean));
   }
@@ -1865,7 +1891,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   try{
    const tx=db.transaction(['transactions','settings'],'readwrite'),ts=tx.objectStore('transactions'),ss=tx.objectStore('settings');
    for(const item of copied)ts.add(item);
-   for(const key of ['scenarios','activeScenarioId','salaryByScenario','salaryTransactionIds','retirementByScenario','lunchByScenario','dtiByScenario','netWorthByScenario'])if(next[key]!==settings[key])ss.put({key,value:next[key]});
+   for(const key of ['scenarios','activeScenarioId','salaryByScenario','salaryTransactionIds','retirementByScenario','lunchByScenario','dtiByScenario','netWorthByScenario','dtiCustomByScenario'])if(next[key]!==settings[key])ss.put({key,value:next[key]});
    await transactionDone(tx);
    transactions.push(...copied);settings=next;resetLunch();comparisonAId=sourceId||settings.scenarios[0].id;comparisonBId=id;refreshScenarios();loadSalary();render();
    scenarioCreateBusy=false;closeScenarioCreate();
@@ -1985,6 +2011,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
    if(!Number.isFinite(Number(parsed.settings.openingBalance)))throw new Error('The backup has invalid settings.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'creditCards')&&!validCreditCardList(parsed.settings.creditCards))throw new Error('The backup contains invalid credit cards.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'financialSnapshots')&&!validFinancialSnapshotList(parsed.settings.financialSnapshots))throw new Error('The backup contains invalid financial snapshots.');
+   if(Object.prototype.hasOwnProperty.call(parsed.settings,'dtiCustomByScenario')&&!validNamedMap(parsed.settings.dtiCustomByScenario))throw new Error('The backup contains invalid custom debt payments.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'netWorthByScenario')&&!validNetWorthMap(parsed.settings.netWorthByScenario))throw new Error('The backup contains invalid net worth inputs.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'giftCards')&&!validGiftCardList(parsed.settings.giftCards))throw new Error('The backup contains invalid gift cards or rewards.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'financialGoals')&&!validGoalList(parsed.settings.financialGoals))throw new Error('The backup contains invalid financial goals.');
@@ -1997,7 +2024,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
    if(!Array.isArray(settings.scenarios)||!settings.scenarios.length)settings.scenarios=[defaultScenario()];
    if(!settings.scenarios.some(x=>x.id===settings.activeScenarioId))settings.activeScenarioId=settings.scenarios[0].id;
    try{await writeAll()}catch(e){transactions=previous.transactions;categories=previous.categories;settings=previous.settings;throw e}
-   comparisonAId='';comparisonBId='';yoySelectedYear='';resetLunch();closeGoalEditor();closeGiftCardEditor();worthFormScenario=null;$('netWorthDetails').open=false;fillCategories();refreshScenarios();loadSalary();render();alert('UAF backup imported successfully.');
+   comparisonAId='';comparisonBId='';yoySelectedYear='';resetLunch();closeGoalEditor();closeGiftCardEditor();worthFormScenario=null;dtiFormScenario=null;$('netWorthDetails').open=false;fillCategories();refreshScenarios();loadSalary();render();alert('UAF backup imported successfully.');
   }finally{setBackupBusy(false)}
  }
  document.querySelectorAll('.type-switch button').forEach(b=>b.addEventListener('click',()=>setType(b.dataset.type)));
@@ -2052,7 +2079,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  $('backupFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{await importBackup(file)}catch(err){alert('Backup import failed: '+err.message)}finally{e.target.value=''}});
  $('newCategoryColor').addEventListener('change',previewCategoryColor);
  $('addCategory').addEventListener('click',addCustomCategory);$('newCategory').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomCategory()}});
- $('resetData').addEventListener('click',async()=>{if(confirm('Clear all local transactions, categories, credit cards, gift cards and rewards, financial snapshots, net worth inputs and financial goals? This cannot be undone without a backup.')){transactions=[];categories={};settings={openingBalance:DEFAULT_OPENING_BALANCE,currency:'USD',version:1,customCategoriesOnly:true};try{await writeAll();settings.scenarios=[defaultScenario()];settings.activeScenarioId='default';closeGoalEditor();closeGiftCardEditor();worthFormScenario=null;$('netWorthDetails').open=false;refreshScenarios();loadSalary();fillCategories();render()}catch(e){alert('Reset failed: '+e.message)}}});
+ $('resetData').addEventListener('click',async()=>{if(confirm('Clear all local transactions, categories, credit cards, gift cards and rewards, financial snapshots, net worth inputs and financial goals? This cannot be undone without a backup.')){transactions=[];categories={};settings={openingBalance:DEFAULT_OPENING_BALANCE,currency:'USD',version:1,customCategoriesOnly:true};try{await writeAll();settings.scenarios=[defaultScenario()];settings.activeScenarioId='default';closeGoalEditor();closeGiftCardEditor();worthFormScenario=null;dtiFormScenario=null;$('netWorthDetails').open=false;refreshScenarios();loadSalary();fillCategories();render()}catch(e){alert('Reset failed: '+e.message)}}});
  window.addEventListener('beforeunload',()=>{if(db)db.close()});
 
  let retirementKind='savings-bppr',retirementEdit=null;
@@ -2417,7 +2444,35 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  const wealthMaxCents=1000000000000;
  function validWealthCents(n){return Number.isSafeInteger(n)&&n>=0&&n<=wealthMaxCents}
  function readWealthCents(raw){const v=Number(raw);return String(raw).trim()&&Number.isFinite(v)&&v>=0&&v<=wealthMaxCents/100?Math.round(v*100):null}
- function validNetWorthEntry(x){return !!x&&typeof x==='object'&&!Array.isArray(x)&&validWealthCents(x.other)&&validWealthCents(x.debt)}
+ function namedTotal(rows){return rows.reduce((total,row)=>total+row.cents,0)}
+ function validNamedRecords(rows){return Array.isArray(rows)&&rows.every(r=>r&&typeof r.name==='string'&&r.name.trim().length>0&&r.name.length<=80&&validWealthCents(r.cents))&&validWealthCents(namedTotal(rows))}
+ function validNamedMap(x){return !!x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>!['__proto__','prototype','constructor'].includes(k)&&validNamedRecords(x[k]))}
+ function validNetWorthEntry(x){return !!x&&typeof x==='object'&&!Array.isArray(x)&&validWealthCents(x.other)&&validWealthCents(x.debt)&&(x.assets===undefined||validNamedRecords(x.assets)&&namedTotal(x.assets)===x.other)&&(x.liabilities===undefined||validNamedRecords(x.liabilities)&&namedTotal(x.liabilities)===x.debt)}
+ function worthRecords(entry,key,totalKey,name){return entry?(entry[key]??(entry[totalKey]>0?[{name,cents:entry[totalKey]}]:[])):[]}
+ function appendNamedRow(id,record=null){
+  const row=document.createElement('div');row.className='named-record-row';
+  row.innerHTML='<label>Name<input class="named-name" maxlength="80" required placeholder="Name"></label><label>Amount ($)<input class="named-amount" type="number" inputmode="decimal" min="0" max="10000000000" step="0.01" required placeholder="0.00"></label><button class="wealth-add" type="button" aria-label="Remove record" title="Remove record">×</button>';
+  if(record){row.querySelector('.named-name').value=record.name;row.querySelector('.named-amount').value=(record.cents/100).toFixed(2)}
+  row.querySelector('button').addEventListener('click',()=>row.remove());$(id).append(row);
+  return row;
+ }
+ function showNamedRows(id,records){$(id).replaceChildren();records.forEach(r=>appendNamedRow(id,r))}
+ function readNamedRows(id){
+  const rows=[];
+  for(const row of $(id).children){
+   const name=row.querySelector('.named-name'),amount=row.querySelector('.named-amount');
+   if(!name.reportValidity()||!amount.reportValidity())return null;
+   const cents=readWealthCents(amount.value);
+   if(!name.value.trim()||cents===null)return null;
+   rows.push({name:name.value.trim(),cents});
+  }
+  return validNamedRecords(rows)?rows:null;
+ }
+ document.querySelectorAll('[data-add-named]').forEach(b=>b.addEventListener('click',()=>appendNamedRow(b.dataset.addNamed).querySelector('input').focus()));
+ function renderWorthRecords(entry){
+  const groups=[['Other assets',worthRecords(entry,'assets','other','Other assets (existing)')],['Outstanding liabilities',worthRecords(entry,'liabilities','debt','Outstanding liabilities (existing)')]];
+  $('netWorthRecords').innerHTML=groups.map(([label,rows])=>'<h3>'+label+'</h3>'+(rows.map(r=>'<div class="record-line"><span>'+escapeHtml(r.name)+'</span><strong>'+money(r.cents/100)+'</strong></div>').join('')||'<div>'+ (entry?'None recorded':'Not confirmed') +'</div>')).join('');
+ }
  function validNetWorthMap(x){return !!x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>!['__proto__','prototype','constructor'].includes(k)&&validNetWorthEntry(x[k]))}
  function netWorthEntry(){const x=settings.netWorthByScenario?.[settings.activeScenarioId];return validNetWorthEntry(x)?x:null}
  function worthRating(assets,debt){if(!Number.isFinite(assets)||!Number.isFinite(debt)||assets<0||debt<0||assets===0&&debt===0)return 'unrated';if(debt>assets)return 'bad';const equity=(assets-debt)/assets*100;return equity>=50?'excellent':equity>=25?'good':'fair'}
@@ -2442,12 +2497,13 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   const denom=has?assets+debt:0;$('netWorthAssetBar').style.width=(denom?assets/denom*100:0)+'%';$('netWorthDebtBar').style.width=(denom?debt/denom*100:0)+'%';
   const rating=has?worthRating(assets,debt):'unrated';
   healthText('netWorthHealth',rating,rating==='unrated'?(!valid?'Not rated · review saved account balances':entry?'Not rated · no assets or debts recorded':'Not rated · confirm other assets and debts'):healthNames[rating]+' · '+(assets>0?((assets-debt)/assets*100).toFixed(1)+'% equity':'liabilities exceed assets'));
-  if(worthFormScenario!==settings.activeScenarioId||worthFormEntry!==entry){worthFormScenario=settings.activeScenarioId;worthFormEntry=entry;$('netWorthOther').value=entry?(entry.other/100).toFixed(2):'';$('netWorthLiability').value=entry?(entry.debt/100).toFixed(2):''}
+  renderWorthRecords(entry);
+  if(worthFormScenario!==settings.activeScenarioId||worthFormEntry!==entry){worthFormScenario=settings.activeScenarioId;worthFormEntry=entry;showNamedRows('netWorthOtherRows',worthRecords(entry,'assets','other','Other assets (existing)'));showNamedRows('netWorthDebtRows',worthRecords(entry,'liabilities','debt','Outstanding liabilities (existing)'))}
  }
  $('netWorthForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!db||worthBusy)return;
-  const other=readWealthCents($('netWorthOther').value),debt=readWealthCents($('netWorthLiability').value);if(other===null||debt===null){alert('Enter valid non-negative amounts, including zero if none.');return}
-  const scenario=settings.activeScenarioId,next={...settings.netWorthByScenario,[scenario]:{other,debt}};
+  const assets=readNamedRows('netWorthOtherRows'),liabilities=readNamedRows('netWorthDebtRows');if(!assets||!liabilities){alert('Enter a name and valid non-negative amount for each record, or remove unused rows.');return}
+  const other=namedTotal(assets),debt=namedTotal(liabilities),scenario=settings.activeScenarioId,next={...settings.netWorthByScenario,[scenario]:{other,debt,assets,liabilities}};
   if(!validNetWorthMap(next))return;
   worthBusy=true;$('netWorthSave').disabled=true;
   try{await putRecord('settings',{key:'netWorthByScenario',value:next});settings.netWorthByScenario=next;renderRetirement();$('netWorthDetails').open=false}catch(err){alert('Could not save net worth: '+err.message)}finally{worthBusy=false;$('netWorthSave').disabled=false}
