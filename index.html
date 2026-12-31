@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.61 — Personal Budget</title>
+<title>UAF 1.1.62 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -378,6 +378,23 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 .light-theme #statsView .ratio-row>div:last-child{color:#087658!important}
 .light-theme #profileView #importBackup{background:transparent!important}
 /* Scenario comparison */
+/* UAF 1.1.62: collapsed budget allocation comparison. */
+#scenarioComparisonCard .comparison-visual{margin-top:10px}
+#scenarioComparisonCard .comparison-visual .comparison-period{margin:0 0 12px}
+#scenarioComparisonCard .comparison-allocation-row{margin:10px 0 13px}
+#scenarioComparisonCard .comparison-allocation-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;margin-bottom:6px}
+#scenarioComparisonCard .comparison-allocation-label span{min-width:0;overflow-wrap:anywhere}
+#scenarioComparisonCard .comparison-allocation-label strong{flex:none;font-variant-numeric:tabular-nums}
+#scenarioComparisonCard .comparison-allocation-track{height:23px;display:flex;position:relative;overflow:hidden;border-radius:7px;background:var(--line)}
+#scenarioComparisonCard .comparison-allocation-track span{height:100%;display:block;flex:none}
+#scenarioComparisonCard .comparison-allocation-track .comparison-paycheck-mark{position:absolute;top:0;bottom:0;width:2px;background:var(--text);box-shadow:0 0 2px var(--panel);transform:translateX(-1px)}
+#scenarioComparisonCard .comparison-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;font-size:11px;color:var(--muted)}
+#scenarioComparisonCard .comparison-legend span{display:flex;align-items:center;gap:6px}
+#scenarioComparisonCard .comparison-legend i{width:9px;height:9px;border-radius:3px;flex:none}
+#scenarioComparisonCard .comparison-share{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+#scenarioComparisonCard .comparison-share strong{color:var(--text);font-size:13px;text-align:right;overflow-wrap:anywhere}
+#scenarioComparisonCard .comparison-share-cell{display:block;font-size:10px;font-weight:400;color:var(--muted);margin-top:3px}
+#scenarioComparisonCard .comparison-deficit{font-size:11px;color:var(--red);margin:5px 0 0}
 #scenarioComparisonCard .comparison-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 #scenarioComparisonCard .comparison-selects .field{margin:0}
 #scenarioComparisonCard select{min-width:0;padding:10px 7px;font-size:16px;min-height:44px}
@@ -431,6 +448,16 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 #yoyGrowthCard .growth-compare-table th:first-child{width:29%;text-align:left}
 #yoyGrowthCard .growth-compare-table thead th{color:var(--muted)}
 #yoyGrowthCard .growth-compare-table tbody tr:last-child>*{font-weight:800;border-bottom:0}
+/* UAF 1.1.62: annual balance manager, preserving original dated snapshots. */
+#financialSnapshotsCard .annual-record-list{margin:4px 0 12px}
+#financialSnapshotsCard .annual-record-list .snapshot-record{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:center}
+#financialSnapshotsCard .annual-record-list .snapshot-record strong{font-size:16px;overflow-wrap:anywhere;text-align:right}
+#financialSnapshotsCard .annual-record-list .snapshot-record b{font-size:17px}
+#financialSnapshotsCard .annual-record-list .snapshot-record small{font-size:10px;white-space:normal}
+#financialSnapshotsCard #snapshotHistory{border-top:1px solid var(--line);padding-top:5px}
+#financialSnapshotModal .snapshot-breakdown-choice{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:13px;font-weight:650}
+#financialSnapshotModal .snapshot-breakdown-choice input{width:20px;height:20px;flex:none}
+#financialSnapshotModal #snapshotYear{font-size:16px}
 #financialSnapshotsCard .snapshot-summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 3px}
 #financialSnapshotsCard .snapshot-summary strong{font-size:25px;font-weight:800;color:var(--green);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #financialSnapshotsCard .snapshot-summary span{font-size:12px;color:var(--muted);white-space:nowrap}
@@ -1092,12 +1119,19 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
 
     <section class="card" id="scenarioComparisonCard" aria-labelledby="scenarioComparisonTitle">
       <h2 id="scenarioComparisonTitle"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="scenarioComparisonBody">Budget Scenario Comparison<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+      <div class="comparison-visual" id="comparisonVisual" hidden>
+        <p class="comparison-period" id="comparisonVisualPeriod"></p>
+        <div id="comparisonAllocationRows"></div>
+        <div class="comparison-legend"><span><i style="background:#2596be"></i>Essentials</span><span><i style="background:#dc6076"></i>Non-Essentials</span><span><i style="background:#9568d9"></i>Savings</span><span><i style="background:#13b887"></i>Surplus</span></div>
+        <div class="comparison-share"><span>Surplus share</span><strong id="comparisonSurplusShare">—</strong></div>
+        <p class="comparison-note" id="comparisonVisualNote" hidden></p>
+      </div>
+      <p class="comparison-note" id="comparisonEmpty">Create a second budget version to compare.</p>
       <div id="scenarioComparisonBody" hidden>
         <div class="comparison-selects"><div class="field"><label for="comparisonA">Version A</label><select id="comparisonA"></select></div><div class="field"><label for="comparisonB">Version B</label><select id="comparisonB"></select></div></div>
         <p class="comparison-period" id="comparisonPeriod"></p>
-        <p class="comparison-note" id="comparisonEmpty">Create a second budget version to compare.</p>
         <table id="comparisonTable" hidden aria-label="Budget versions and differences"><thead><tr><th scope="col">Metric</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Δ B − A</th></tr></thead><tbody id="comparisonRows"></tbody></table>
-        <p class="comparison-note" id="comparisonExplanation" hidden>Positive deltas mean version B is higher than A. Paycheck and surplus use the saved salary statement; bonus is separate. Credit limits and accumulated balances are excluded.</p>
+        <p class="comparison-note" id="comparisonExplanation" hidden>Positive deltas mean version B is higher than A. Percentages are shares of each version’s paycheck. Paycheck and surplus use the saved salary statement; bonus is separate. Credit limits and accumulated balances are excluded.</p>
       </div>
     </section>
     <section class="card balance-card budget-dashboard budget-gray"><h2 class="eyebrow"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="essentialBody">Money Out | Essentials<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="budget-group-total essential-total" id="budgetEssentialTotal">$0.00</div><div class="money-out-meta"><span id="budgetEssentialCount">0 expense entries</span><strong class="essential-total" id="budgetEssentialShare">— of paycheck</strong></div><div class="money-out-bar" id="budgetEssentialBar" role="img" aria-label="Share of paycheck unavailable"><span class="essential-bar-fill" id="budgetEssentialFill"></span></div><div id="essentialBody" hidden><ul id="budgetMoneyOut" style="list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;font-size:14px;font-weight:600"></ul><button type="button" class="save-btn" data-add-group="essential">+ Add Transaction Entry</button></div></section>
@@ -1154,7 +1188,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
     <section class="card preview-card" id="multiYearGrowthCard" aria-labelledby="multiYearGrowthTitle">
       <h2 id="multiYearGrowthTitle"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="multiYearDetails">Multi-Year Growth<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
       <div id="multiYearEmpty" class="preview-value">—</div>
-      <p id="multiYearEmptyNote" class="preview-note">Add a financial snapshot to start tracking historical balances.</p>
+      <p id="multiYearEmptyNote" class="preview-note">Add a record in Annual Balance History to start tracking historical balances.</p>
       <div id="multiYearContent" hidden>
         <div class="growth-overview"><div class="growth-label">Latest accumulated balance</div><div class="growth-total" id="multiYearLatest"></div><div class="growth-label" id="multiYearDate"></div><div class="growth-change" id="multiYearChange"></div></div>
         <div id="multiYearDetails" hidden><svg id="multiYearChart" class="growth-chart" viewBox="0 0 330 180" role="img" aria-label="Accumulated balance by year"></svg>
@@ -1176,12 +1210,13 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
       </div></div>
     </section>
     <section class="card" id="financialSnapshotsCard" aria-labelledby="financialSnapshotsTitle">
-      <h2 id="financialSnapshotsTitle"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="financialSnapshotsBody">Financial Snapshots<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+      <h2 id="financialSnapshotsTitle"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="financialSnapshotsBody">Annual Balance History<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
       <div class="snapshot-summary"><strong id="snapshotLatestTotal" aria-live="polite">—</strong><span id="snapshotCount">0 snapshots</span></div>
       <p class="preview-note" id="snapshotLatestDate">No recorded balances yet.</p>
-      <div id="financialSnapshotsBody" hidden><div class="snapshot-actions"><button type="button" id="addFinancialSnapshot">+ Add snapshot</button><button type="button" id="captureFinancialSnapshot">Capture balances</button></div>
-      <details id="snapshotHistory"><summary>Saved snapshots</summary><div id="snapshotList"></div></details>
-      <p class="subtle">Record actual accumulated balances. Snapshots are shared across budget versions and are not affected by later budget changes.</p></div>
+      <div id="financialSnapshotsBody" hidden><div class="snapshot-actions"><button type="button" id="addFinancialSnapshot">+ Add Year</button><button type="button" id="captureFinancialSnapshot">Capture current balances</button></div>
+      <div id="annualSnapshotList" class="annual-record-list"></div>
+      <details id="snapshotHistory"><summary>All dated snapshots</summary><div id="snapshotList"></div></details>
+      <p class="subtle">The latest dated record for each year drives both growth dashboards. Add a historical total or capture current account balances. All dated records are retained, shared across budget versions and independent of later account changes.</p></div>
     </section>
   </section>
   <section class="view" id="profileView">
@@ -1228,7 +1263,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.61</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.62</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
@@ -1295,15 +1330,21 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
 <div class="modal-backdrop" id="financialSnapshotModal" role="dialog" aria-modal="true" aria-labelledby="snapshotModalTitle">
   <form class="modal" id="financialSnapshotForm">
     <div class="modal-head"><h2 id="snapshotModalTitle">Add financial snapshot</h2><button class="close" id="snapshotModalClose" type="button" aria-label="Close">×</button></div>
-    <div class="field"><label for="snapshotDate">Snapshot date</label><input id="snapshotDate" type="date" min="1900-01-01" required></div>
+    <div class="field" id="snapshotYearField"><label for="snapshotYear">Year</label><select id="snapshotYear"></select></div>
+    <div class="field"><label for="snapshotDate">Balance date</label><input id="snapshotDate" type="date" min="1900-01-01" required></div>
+    <p class="health-note" id="snapshotDateHelp">Year-end is the default for past years. Change the date if the balance was recorded on a different day.</p>
     <p class="subtle" id="snapshotCaptureNote" hidden></p>
+    <div id="snapshotTotalField" class="field"><label for="snapshotHistoricalTotal">Total accumulated balance ($)</label><input id="snapshotHistoricalTotal" type="number" min="0" max="3999999999.96" step=".01" inputmode="decimal" required placeholder="Enter balance"></div>
+    <label class="snapshot-breakdown-choice"><input id="snapshotBreakdown" type="checkbox"> Include account breakdown (total calculated)</label>
+    <div id="snapshotCategoryFields" hidden>
     <div class="field"><label for="snapshotSavings">Savings accounts ($)</label><input id="snapshotSavings" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
     <div class="field"><label for="snapshot401k">401(k) balance ($)</label><input id="snapshot401k" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
     <div class="field"><label for="snapshotIRAs">IRAs ($)</label><input id="snapshotIRAs" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
     <div class="field"><label for="snapshotCDs">Certificates of Deposit ($)</label><input id="snapshotCDs" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
+    </div>
     <div class="snapshot-preview-label">Total accumulated balance</div><div id="snapshotFormTotal" class="snapshot-preview-total" aria-live="polite">$0.00</div>
     <p id="snapshotFormError" role="alert" hidden></p>
-    <button type="submit" class="save-btn" id="snapshotSave">Save snapshot</button>
+    <button type="submit" class="save-btn" id="snapshotSave">Save balance</button>
     <button type="button" id="snapshotDelete" hidden>Delete snapshot</button>
   </form>
 </div>
@@ -1825,7 +1866,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   const next=settings.scenarios.map(s=>s.id===id?{...s,yearCode:code,yearSubtitle:subtitle}:s);
   const controls=['scenarioSelect','newScenario','renameScenario','scenarioYearCode','scenarioYearSubtitle','saveScenarioYearCode'].map($);
   const disabled=controls.map(c=>c.disabled);controls.forEach(c=>c.disabled=true);yearCodeBusy=true;
-  try{await putRecord('settings',{key:'scenarios',value:next});settings.scenarios=next;refreshYearCode();status.textContent=code||subtitle?'Budget header saved.':'Budget header cleared.';status.hidden=false}
+  try{await putRecord('settings',{key:'scenarios',value:next});settings.scenarios=next;refreshYearCode();renderScenarioComparison();status.textContent=code||subtitle?'Budget header saved.':'Budget header cleared.';status.hidden=false}
   catch(err){status.textContent='Could not save year code: '+err.message;status.hidden=false}
   finally{yearCodeBusy=false;controls.forEach((c,i)=>c.disabled=disabled[i])}
  });
@@ -1837,6 +1878,31 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   const bonus=rows.find(t=>t.type==='income'&&t.annualSalaryBonus===true);
   return {paycheck,essentials,nonessentials,savings,surplus:paycheck-savings-essentials-nonessentials,bonus:bonus?monthlyAmount(bonus)*factor:0};
  }
+ const comparisonAllocationGroups=[['Essentials','essentials','#2596be'],['Non-Essentials','nonessentials','#dc6076'],['Savings','savings','#9568d9'],['Surplus','surplus','#13b887']];
+ function comparisonShare(value,paycheck){return Number.isFinite(value)&&Number.isFinite(paycheck)&&paycheck>0?(value/paycheck*100).toFixed(1)+'%':'—'}
+ function comparisonAllocation(v){
+  const pieces=comparisonAllocationGroups.map(([label,key,color])=>({label,key,color,value:Math.max(0,v[key])}));
+  const sum=pieces.reduce((n,p)=>n+p.value,0),denom=Math.max(sum,v.paycheck,0);
+  return {pieces:pieces.map(p=>({...p,width:denom?p.value/denom*100:0})),marker:v.paycheck>0&&v.surplus<0&&denom>0?v.paycheck/denom*100:null,deficit:v.surplus<0,unfunded:v.paycheck<=0};
+ }
+ function renderComparisonAllocation(scenarios,va,vb){
+  const a=scenarios.find(x=>x.id===comparisonAId),b=scenarios.find(x=>x.id===comparisonBId);
+  const codes=[a?.yearCode,b?.yearCode],useCodes=codes.every(Boolean)&&codes[0]!==codes[1];
+  const entries=[[a,va,'A'],[b,vb,'B']];
+  $('comparisonVisualPeriod').textContent=$('comparisonPeriod').textContent;
+  $('comparisonAllocationRows').innerHTML=entries.map(([scenario,v,letter])=>{
+   const layout=comparisonAllocation(v),name=useCodes?scenario.yearCode:scenario?.name||letter;
+   const description='Version '+letter+': '+name+'; paycheck '+money(v.paycheck)+'; '+comparisonAllocationGroups.map(([label,key])=>label+' '+money(v[key])).join('; ');
+   const bars=layout.pieces.map(p=>'<span style="background:'+p.color+';width:'+p.width+'%"></span>').join('');
+   const marker=layout.marker===null?'':'<i class="comparison-paycheck-mark" style="left:'+layout.marker+'%"></i>';
+   const note=layout.unfunded?'No positive paycheck'+(layout.deficit?' · deficit '+money(-v.surplus):''):layout.deficit?'Deficit '+money(-v.surplus):'';
+   return '<div class="comparison-allocation-row"><div class="comparison-allocation-label"><span>'+escapeHtml(letter+' · '+name)+'</span><strong>'+money(v.paycheck)+'</strong></div><div class="comparison-allocation-track" role="img" aria-label="'+escapeHtml(description)+'">'+bars+marker+'</div>'+(note?'<p class="comparison-deficit">'+escapeHtml(note)+'</p>':'')+'</div>';
+  }).join('');
+  $('comparisonSurplusShare').textContent=comparisonShare(va.surplus,va.paycheck)+' → '+comparisonShare(vb.surplus,vb.paycheck);
+  const deficit=[va,vb].some(v=>v.surplus<0),missing=[va,vb].some(v=>v.paycheck<=0),note=$('comparisonVisualNote');
+  note.hidden=!deficit&&!missing;
+  note.textContent=[deficit?'Deficit bars show total outflows; the vertical marker indicates available paycheck when positive.':'',missing?'Paycheck shares are unavailable without positive saved pay.':''].filter(Boolean).join(' ');
+ }
  function renderScenarioComparison(){
   const scenarios=Array.isArray(settings.scenarios)?settings.scenarios:[],a=$('comparisonA'),b=$('comparisonB'),ids=scenarios.map(x=>x.id);
   if(!ids.includes(comparisonAId))comparisonAId=ids.includes(settings.activeScenarioId)?settings.activeScenarioId:(ids[0]||'');
@@ -1847,13 +1913,15 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   a.value=comparisonAId;b.value=comparisonBId;a.disabled=b.disabled=scenarios.length<2;
   $('comparisonPeriod').textContent=({week:'Weekly',biweekly:'Bi-Weekly',month:'Monthly',year:'Yearly'})[period]+' comparison';
   const ready=!!comparisonAId&&!!comparisonBId&&comparisonAId!==comparisonBId;
-  $('comparisonEmpty').hidden=ready;$('comparisonTable').hidden=!ready;$('comparisonExplanation').hidden=!ready;
-  if(!ready){$('comparisonRows').replaceChildren();return}
+  $('comparisonEmpty').hidden=ready;$('comparisonVisual').hidden=!ready;$('comparisonTable').hidden=!ready;$('comparisonExplanation').hidden=!ready;
+  if(!ready){$('comparisonRows').replaceChildren();$('comparisonAllocationRows').replaceChildren();return}
   const factor=periodFactor(period),va=scenarioComparisonValues(comparisonAId,factor),vb=scenarioComparisonValues(comparisonBId,factor);
+  renderComparisonAllocation(scenarios,va,vb);
   const rows=[['Paycheck','paycheck'],['Essentials','essentials'],['Non-Essentials','nonessentials'],['Savings','savings'],['Surplus','surplus']];
   if(va.bonus||vb.bonus)rows.push(['Bonus (separate)','bonus']);
   const cents=x=>Math.sign(x)*Math.round((Math.abs(x)+Number.EPSILON)*100),delta=(x,y)=>{const d=(cents(y)-cents(x))/100;return d>0?'+'+money(d):d<0?'−'+money(-d):money(0)};
-  $('comparisonRows').innerHTML=rows.map(([label,key])=>'<tr'+(key==='surplus'?' class="comparison-surplus"':'')+'><th scope="row">'+label+'</th><td>'+money(cents(va[key])/100)+'</td><td>'+money(cents(vb[key])/100)+'</td><td class="comparison-delta">'+delta(va[key],vb[key])+'</td></tr>').join('');
+  const cell=(v,key)=>money(cents(v[key])/100)+(key==='bonus'?'':'<small class="comparison-share-cell">'+comparisonShare(v[key],v.paycheck)+'</small>');
+  $('comparisonRows').innerHTML=rows.map(([label,key])=>'<tr'+(key==='surplus'?' class="comparison-surplus"':'')+'><th scope="row">'+label+'</th><td>'+cell(va,key)+'</td><td>'+cell(vb,key)+'</td><td class="comparison-delta">'+delta(va[key],vb[key])+'</td></tr>').join('');
  }
  $('comparisonA').addEventListener('change',()=>{const previous=comparisonAId;comparisonAId=$('comparisonA').value;if(comparisonAId===comparisonBId)comparisonBId=previous;renderScenarioComparison()});
  $('comparisonB').addEventListener('change',()=>{const previous=comparisonBId;comparisonBId=$('comparisonB').value;if(comparisonAId===comparisonBId)comparisonAId=previous;renderScenarioComparison()});
@@ -2291,10 +2359,12 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  const snapshotMaxCents=99999999999;
  let snapshotEditingId=null,snapshotBusy=false,snapshotReturnFocus=null,yoySelectedYear='',snapshotFeedbackTimer=null;
  function validSnapshotDate(date){if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<'1900-01-01'||date>'9999-12-31')return false;const d=new Date(date+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===date}
- function validFinancialSnapshot(x){return !!x&&typeof x.id==='string'&&x.id.length>0&&validSnapshotDate(x.date)&&snapshotFields.every(([key])=>Number.isSafeInteger(x[key])&&x[key]>=0&&x[key]<=snapshotMaxCents)}
+ function snapshotIsTotalOnly(x){return x.totalCents!==undefined}
+ function validFinancialSnapshot(x){return !!x&&typeof x.id==='string'&&x.id.length>0&&validSnapshotDate(x.date)&&(snapshotIsTotalOnly(x)?Number.isSafeInteger(x.totalCents)&&x.totalCents>=0&&x.totalCents<=snapshotMaxCents*4&&snapshotFields.every(([key])=>x[key]===undefined):snapshotFields.every(([key])=>Number.isSafeInteger(x[key])&&x[key]>=0&&x[key]<=snapshotMaxCents))}
+
  function validFinancialSnapshotList(x){return Array.isArray(x)&&x.every(validFinancialSnapshot)&&new Set(x.map(r=>r.id)).size===x.length&&new Set(x.map(r=>r.date)).size===x.length}
  function financialSnapshots(){return validFinancialSnapshotList(settings.financialSnapshots)?settings.financialSnapshots:[]}
- function snapshotTotalCents(x){return snapshotFields.reduce((n,[key])=>n+x[key],0)}
+ function snapshotTotalCents(x){return snapshotIsTotalOnly(x)?x.totalCents:snapshotFields.reduce((n,[key])=>n+x[key],0)}
  function snapshotYear(x){return x.date.slice(0,4)}
  function annualFinancialSnapshots(records){const map=new Map();for(const r of records){const y=snapshotYear(r),old=map.get(y);if(!old||r.date>old.date)map.set(y,r)}return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date))}
  function financialGrowth(prior,current){const a=snapshotTotalCents(prior),b=snapshotTotalCents(current);return {prior:a,current:b,delta:b-a,rate:a>0?(b-a)/a*100:null}}
@@ -2319,14 +2389,15 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   $('snapshotCount').textContent=records.length+' '+(records.length===1?'snapshot':'snapshots');
   $('snapshotLatestTotal').textContent=has?money(snapshotTotalCents(latest)/100):'—';
   $('snapshotLatestDate').textContent=has?'Last recorded: '+snapshotDateLabel(latest.date):'No recorded balances yet.';
-  $('snapshotList').innerHTML=has?records.map(r=>'<div class="snapshot-record"><div><small>'+escapeHtml(snapshotDateLabel(r.date))+'</small><strong>'+money(snapshotTotalCents(r)/100)+'</strong></div><button type="button" data-snapshot-edit="'+escapeHtml(r.id)+'" aria-label="Edit snapshot '+escapeHtml(r.date)+'">Edit</button></div>').join(''):'<p class="subtle">No saved snapshots.</p>';
+  $('annualSnapshotList').innerHTML=has?annual.slice().reverse().map(r=>'<div class="snapshot-record"><div><b>'+snapshotYear(r)+'</b><small>'+escapeHtml(snapshotDateLabel(r.date))+' · '+(snapshotIsTotalOnly(r)?'Total only':'Detailed')+'</small></div><strong>'+money(snapshotTotalCents(r)/100)+'</strong><button type="button" data-snapshot-edit="'+escapeHtml(r.id)+'" aria-label="Edit balance for '+snapshotYear(r)+'">Edit</button></div>').join(''):'<p class="subtle">No annual balances yet.</p>';
+  $('snapshotList').innerHTML=has?records.map(r=>'<div class="snapshot-record"><div><small>'+escapeHtml(snapshotDateLabel(r.date))+' · '+(snapshotIsTotalOnly(r)?'Total only':'Detailed')+'</small><strong>'+money(snapshotTotalCents(r)/100)+'</strong></div><button type="button" data-snapshot-edit="'+escapeHtml(r.id)+'" aria-label="Edit snapshot '+escapeHtml(r.date)+'">Edit</button></div>').join(''):'<p class="subtle">No saved snapshots.</p>';
   $('multiYearEmpty').hidden=has;$('multiYearEmptyNote').hidden=has;$('multiYearContent').hidden=!has;
   if(has){
    $('multiYearLatest').textContent=money(snapshotTotalCents(last)/100);
    $('multiYearDate').textContent='Recorded '+snapshotDateLabel(last.date);
    const change=$('multiYearChange');
    if(annual.length>=2){const g=financialGrowth(first,last);change.className='growth-change '+growthClass(g.delta);change.textContent=snapshotRate(g.rate)+(g.rate===null?' (zero baseline)':'')+' · '+snapshotMoneyDelta(g.delta)+' since '+snapshotYear(first)}
-   else{change.className='growth-change growth-neutral';change.textContent='Add a snapshot in another year to measure multi-year growth.'}
+   else{change.className='growth-change growth-neutral';change.textContent='Add another year in Annual Balance History to measure multi-year growth.'}
    $('multiYearChart').innerHTML=growthChartMarkup(annual);
   }else{$('multiYearChart').replaceChildren();$('multiYearChange').textContent=''}
   renderFinancialYOY(annual);
@@ -2348,7 +2419,8 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   $('yoyPriorDate').textContent=snapshotDateLabel(prior.date);$('yoyCurrentDate').textContent=snapshotDateLabel(current.date);
   $('yoyPriorBar').style.width=(max?g.prior/max*100:0)+'%';$('yoyCurrentBar').style.width=(max?g.current/max*100:0)+'%';
   $('yoyGrowthNote').textContent='Latest recorded balance in each calendar year; not necessarily year-end.'+(g.rate===null?' Growth rate is unavailable because the prior balance is zero.':'');
-  const row=(label,a,b)=>'<tr><th scope="row">'+label+'</th><td>'+money(a/100)+'</td><td>'+money(b/100)+'</td><td class="'+growthClass(b-a)+'">'+snapshotMoneyDelta(b-a)+'</td></tr>';
+  const row=(label,a,b)=>{const known=Number.isSafeInteger(a)&&Number.isSafeInteger(b);return '<tr><th scope="row">'+label+'</th><td>'+(Number.isSafeInteger(a)?money(a/100):'—')+'</td><td>'+(Number.isSafeInteger(b)?money(b/100):'—')+'</td><td class="'+(known?growthClass(b-a):'growth-neutral')+'">'+(known?snapshotMoneyDelta(b-a):'—')+'</td></tr>'};
+  if(snapshotIsTotalOnly(prior)||snapshotIsTotalOnly(current))$('yoyGrowthNote').textContent+=' Account breakdown unavailable for total-only records.';
   $('yoyBreakdownRows').innerHTML=snapshotFields.map(([key,,label])=>row(label,prior[key],current[key])).join('')+row('Total',g.prior,g.current);
  }
  function currentSnapshotAmounts(){
@@ -2360,7 +2432,20 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   if(Object.values(sums).some(n=>!Number.isSafeInteger(n)||n>snapshotMaxCents))throw new Error('A combined account balance exceeds the supported snapshot limit.');
   return sums;
  }
- function financialSnapshotFormAmounts(){const out={};for(const [key,id] of snapshotFields){const raw=$(id).value.trim(),value=Number(raw);if(!raw||!Number.isFinite(value)||value<0||value>snapshotMaxCents/100)return null;out[key]=Math.round(value*100)}return out}
+ function snapshotInputCents(raw,max){const value=Number(raw);return raw.trim()&&Number.isFinite(value)&&value>=0&&value<=max/100?Math.round(value*100):null}
+ function financialSnapshotFormAmounts(){
+  if(!$('snapshotBreakdown').checked){const totalCents=snapshotInputCents($('snapshotHistoricalTotal').value,snapshotMaxCents*4);return totalCents===null?null:{totalCents}}
+  const out={};for(const [key,id] of snapshotFields){const cents=snapshotInputCents($(id).value,snapshotMaxCents);if(cents===null)return null;out[key]=cents}return out;
+ }
+ function setSnapshotBreakdown(detailed){
+  $('snapshotBreakdown').checked=detailed;$('snapshotTotalField').hidden=detailed;$('snapshotHistoricalTotal').disabled=detailed;
+  $('snapshotCategoryFields').hidden=!detailed;for(const [,id] of snapshotFields)$(id).disabled=!detailed;
+  updateSnapshotFormTotal();
+ }
+ function defaultHistoricalDate(year,today){return year===today.slice(0,4)?today:year+'-12-31'}
+ function suggestedHistoricalYear(records,today){const years=new Set(records.map(snapshotYear));for(let y=Number(today.slice(0,4))-1;y>=1900;y--)if(!years.has(String(y)))return String(y);return today.slice(0,4)}
+ function prepareSnapshotYear(date,today){const end=Number(today.slice(0,4));$('snapshotYear').replaceChildren();for(let y=end;y>=1900;y--)$('snapshotYear').add(new Option(String(y),String(y)));$('snapshotYear').value=date.slice(0,4)}
+
  function updateSnapshotFormTotal(){const values=financialSnapshotFormAmounts();$('snapshotFormTotal').textContent=values?money(snapshotTotalCents(values)/100):'—'}
  function snapshotError(message){$('snapshotFormError').textContent=message;$('snapshotFormError').hidden=!message}
  function openFinancialSnapshot(id=null,capture=false,trigger=null){
@@ -2374,14 +2459,20 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
    try{amounts=currentSnapshotAmounts()}catch(err){alert(err.message);return}
   }
   snapshotEditingId=record?record.id:null;snapshotReturnFocus=trigger||document.activeElement;
-  $('financialSnapshotForm').reset();$('snapshotModalTitle').textContent=record?'Edit financial snapshot':'Add financial snapshot';
-  $('snapshotDate').max=today;$('snapshotDate').value=record?record.date:today;
-  for(const [key,field] of snapshotFields)$(field).value=((capture?amounts[key]:record?record[key]:0)/100).toFixed(2);
+  $('financialSnapshotForm').reset();$('snapshotModalTitle').textContent=record?'Edit balance record':capture?'Capture current balances':'Add historical year';
+  const date=record?record.date:capture?today:defaultHistoricalDate(suggestedHistoricalYear(records,today),today);
+  $('snapshotDate').max=today;$('snapshotDate').value=date;prepareSnapshotYear(date,today);
+  $('snapshotYearField').hidden=capture;$('snapshotDateHelp').hidden=capture;
+  const detailed=capture||!!record&&!snapshotIsTotalOnly(record);
+  $('snapshotHistoricalTotal').value=record?(snapshotTotalCents(record)/100).toFixed(2):'';
+  for(const [key,field] of snapshotFields)$(field).value=detailed?((capture?amounts[key]:record[key])/100).toFixed(2):record?'':'0.00';
+  // Existing detailed snapshots cannot accidentally be reduced to a total-only record.
+  $('snapshotBreakdown').disabled=detailed;setSnapshotBreakdown(detailed);
   $('snapshotCaptureNote').hidden=!capture;
   if(capture){const source=settings.scenarios?.find(x=>x.id===settings.activeScenarioId)?.name||'Active budget';$('snapshotCaptureNote').textContent='Prefilled from '+source+'. Review these amounts and save only actual balances. '+(retirementAccounts().length?'The snapshot will remain independent of later changes.':'No saved accounts in this version; enter your actual balances.')}
   $('snapshotDelete').hidden=!record;snapshotError('');updateSnapshotFormTotal();$('financialSnapshotModal').classList.add('show');$('snapshotModalClose').focus();
  }
- function closeFinancialSnapshot(){if(snapshotBusy)return;$('financialSnapshotModal').classList.remove('show');const fallback=$('addFinancialSnapshot'),focus=snapshotReturnFocus;snapshotEditingId=null;snapshotReturnFocus=null;if(focus&&focus.isConnected)focus.focus();else fallback.focus()}
+ function closeFinancialSnapshot(){if(snapshotBusy)return;$('financialSnapshotModal').classList.remove('show');const fallback=$('addFinancialSnapshot'),focus=snapshotReturnFocus;snapshotEditingId=null;snapshotReturnFocus=null;if(focus&&focus.isConnected)focus.focus();else if(!fallback.closest('[hidden]'))fallback.focus()}
  async function saveFinancialSnapshotList(next){
   if(!validFinancialSnapshotList(next))throw new Error('Invalid or duplicate snapshot.');
   snapshotBusy=true;for(const id of ['snapshotSave','snapshotDelete','snapshotModalClose'])$(id).disabled=true;
@@ -2393,7 +2484,11 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  $('addFinancialSnapshot').addEventListener('click',()=>openFinancialSnapshot(null,false,$('addFinancialSnapshot')));
  $('captureFinancialSnapshot').addEventListener('click',()=>openFinancialSnapshot(null,true,$('captureFinancialSnapshot')));
  $('captureAccumulatedSnapshot').addEventListener('click',()=>openFinancialSnapshot(null,true,$('captureAccumulatedSnapshot')));
- $('snapshotList').addEventListener('click',e=>{const b=e.target.closest('[data-snapshot-edit]');if(b)openFinancialSnapshot(b.dataset.snapshotEdit,false,b)});
+ for(const list of ['snapshotList','annualSnapshotList'])$(list).addEventListener('click',e=>{const b=e.target.closest('[data-snapshot-edit]');if(b)openFinancialSnapshot(b.dataset.snapshotEdit,false,b)});
+ $('snapshotYear').addEventListener('change',()=>{$('snapshotDate').value=defaultHistoricalDate($('snapshotYear').value,iso(new Date()))});
+ $('snapshotDate').addEventListener('change',()=>{$('snapshotYear').value=$('snapshotDate').value.slice(0,4)});
+ $('snapshotBreakdown').addEventListener('change',()=>setSnapshotBreakdown($('snapshotBreakdown').checked));
+ $('snapshotHistoricalTotal').addEventListener('input',updateSnapshotFormTotal);
  $('snapshotModalClose').addEventListener('click',closeFinancialSnapshot);$('financialSnapshotModal').addEventListener('click',e=>{if(e.target===$('financialSnapshotModal'))closeFinancialSnapshot()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('financialSnapshotModal').classList.contains('show'))closeFinancialSnapshot()});
  for(const [,id] of snapshotFields)$(id).addEventListener('input',updateSnapshotFormTotal);
@@ -2404,7 +2499,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   if(records.some(r=>r.date===date&&r.id!==snapshotEditingId)){snapshotError('A snapshot already exists for this date. Edit that saved record instead.');return}
   const id=snapshotEditingId||globalThis.crypto?.randomUUID?.()||'snapshot-'+Date.now()+'-'+Math.random().toString(36).slice(2),record={id,date,...amounts};
   const next=snapshotEditingId?records.map(r=>r.id===id?record:r):[...records,record];
-  if(await saveFinancialSnapshotList(next)){if(!yoySelectedYear||snapshotYear(record)>yoySelectedYear){yoySelectedYear=snapshotYear(record);renderFinancialYOY()}$('snapshotHistory').open=true;if(snapshotReturnFocus===$('captureAccumulatedSnapshot')){const status=$('snapshotCaptureStatus');status.textContent='Snapshot saved · '+snapshotDateLabel(record.date);status.hidden=false;clearTimeout(snapshotFeedbackTimer);snapshotFeedbackTimer=setTimeout(()=>{status.hidden=true},7000)}closeFinancialSnapshot()}
+  if(await saveFinancialSnapshotList(next)){if(!yoySelectedYear||snapshotYear(record)>yoySelectedYear){yoySelectedYear=snapshotYear(record);renderFinancialYOY()}if(snapshotReturnFocus===$('captureAccumulatedSnapshot')){const status=$('snapshotCaptureStatus');status.textContent='Snapshot saved · '+snapshotDateLabel(record.date);status.hidden=false;clearTimeout(snapshotFeedbackTimer);snapshotFeedbackTimer=setTimeout(()=>{status.hidden=true},7000)}closeFinancialSnapshot()}
  });
  $('snapshotDelete').addEventListener('click',async()=>{if(snapshotBusy||!snapshotEditingId||!confirm('Delete this historical financial snapshot?'))return;if(await saveFinancialSnapshotList(financialSnapshots().filter(r=>r.id!==snapshotEditingId)))closeFinancialSnapshot()});
  // UAF financial indicators: educational, app-defined bands; preserve baseline formulas.
