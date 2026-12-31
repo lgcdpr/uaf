@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.56 — Personal Budget</title>
+<title>UAF 1.1.57 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -876,6 +876,32 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
   .uaf-startup-splash,.uaf-startup-auth,body.uaf-startup-active > .app,body.uaf-startup-active > .bottom-nav{transition:none}
 }
 </style>
+<style>
+/* UAF 1.1.57: approved 520px dashboard previews; content may grow rather than clip. */
+#homeSurplusCard,#payStatementCard{min-height:520px}
+#homeSurplusCard{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+#homeSurplusCard .balance{margin-bottom:0;font-variant-numeric:tabular-nums}
+#homeView #homeSurplusCard .home-flow{gap:20px;padding-top:20px}
+#homeSurplusCard #homeAllocation{margin-top:0;padding-top:18px}
+#homeSurplusCard .surplus-rating{border-top:1px solid #ffffff40;padding-top:17px}
+#homeSurplusCard .surplus-rating-line{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:#e3edff}
+#homeSurplusCard .surplus-rating-value{font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;color:#bafbe0;text-align:right}
+#homeSurplusCard .surplus-rating-value::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+#homeSurplusCard .surplus-rating-value[data-grade="poor"]{color:#ffd4d8}
+#homeSurplusCard .surplus-rating-value[data-grade="fair"]{color:#ffe2a8}
+#homeSurplusCard .surplus-rating-value[data-grade="excellent"]{color:#a7ffe0}
+#homeSurplusCard .surplus-rating-value[data-grade="na"]{color:#e3edff}
+#homeSurplusCard .surplus-rating-note{font-size:12px;line-height:1.4;margin:7px 0 0;color:#e3edff}
+#payStatementCard #salaryResults{margin-top:4px;align-content:space-between}
+#payStatementCard #salaryResults .pay-line{padding:3px 0}
+#payStatementCard #salaryResults .pay-line small{overflow-wrap:anywhere}
+#payStatementCard #salaryResults .pay-line strong{line-height:1.2;min-width:0}
+#payStatementCard #salaryResults .pay-total{margin-top:3px;padding-top:8px}
+#payStatementCard #salaryResults .pay-match{margin-top:6px;padding:6px 9px;gap:3px 8px}
+#payStatementCard #salaryAllocation{margin-top:10px;padding-top:10px}
+#payStatementCard #salaryAllocation .allocation-basis{margin-bottom:10px}
+#payStatementCard #salaryAllocation .allocation-legend{gap:8px 12px;margin-top:10px}
+</style>
 </head>
 <body class="uaf-startup-active">
 <section id="uafStartup" class="uaf-startup-splash" aria-label="UAF splash screen">
@@ -924,14 +950,18 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
   <path fill="#059669" style="fill:var(--uaf-secondary,#059669)" d="M700 200 H900 V225 H800 V275 H900 V300 H800 V500 H700 Z"/>
 </svg><span id="headerYearCode" aria-label="Active budget year code" hidden><span id="headerYearCodeValue" hidden></span><span id="headerYearSubtitle" hidden></span></span><div class="header-actions"><button class="avatar" id="topAddBtn" type="button" aria-label="Switch to light theme" aria-pressed="false" style="background:var(--blue);border:0;color:#fff;font-size:25px;font-weight:300;display:flex;align-items:center;justify-content:center;line-height:1;padding:0">◐</button><button type="button" id="headerProfileInitial" aria-label="Open profile">U</button></div></div>
   <section class="view active" id="homeView">
-    <section class="balance-card">
-      <div class="eyebrow">Money left over</div><div style="color:#e3edff;font-size:13px;font-weight:700;line-height:1.4;margin-bottom:10px">Surplus (After expenses &amp; savings)</div><div class="balance" id="balance">$0.00</div>
+    <section class="balance-card" id="homeSurplusCard">
+      <div><div class="eyebrow">Money left over</div><div style="color:#e3edff;font-size:13px;font-weight:700;line-height:1.4;margin-bottom:10px">Surplus (After expenses &amp; savings)</div><div class="balance" id="balance">$0.00</div></div>
       <div class="home-flow">
         <div class="home-flow-row"><span class="home-flow-label">↙ Paycheck</span><strong class="home-flow-value" id="income">$0.00</strong></div>
         <div class="home-flow-row"><span class="home-flow-label">↗ Expenses</span><strong class="home-flow-value deduction" id="expenses">$0.00</strong></div>
         <div class="home-flow-row"><span class="home-flow-label">↗ Savings contributions</span><strong class="home-flow-value deduction" id="homeSavings">$0.00</strong></div>
       </div>
       <div class="allocation" id="homeAllocation"></div>
+      <div class="surplus-rating">
+        <div class="surplus-rating-line"><span>Surplus rating</span><strong class="surplus-rating-value" id="homeSurplusGrade" data-grade="na">Not available</strong></div>
+        <p class="surplus-rating-note" id="homeSurplusRatingNote">A positive paycheck is required.</p>
+      </div>
     </section>
     <div class="period-tabs" aria-label="Time period"><button data-period="week">Week</button><button data-period="biweekly">Bi-Weekly</button><button class="active" data-period="month">Month</button><button data-period="year">Year</button></div>
     <section class="card">
@@ -1135,7 +1165,7 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.56</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.57</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
@@ -1556,6 +1586,22 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
   else shape='<path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Zm3 5h8m-8 4h8m-8 4h5"/>';
   return '<div class="tx-icon'+tone+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+shape+'</svg></div>';
  }
+ function surplusRating(paycheck,surplus){
+  if(!Number.isFinite(paycheck)||!Number.isFinite(surplus)||paycheck<=0)return {label:'Not available',grade:'na',note:'A positive paycheck is required.'};
+  if(surplus<0)return {label:'Poor · Deficit',grade:'poor',note:money(-surplus)+' short of breaking even.'};
+  const pct=surplus/paycheck*100,epsilon=1e-9;
+  // Avoid floating-point boundary artifacts across time periods; show at least one cent for a positive target gap.
+  const gap=target=>money(Math.max(0.01,Math.ceil((paycheck*target/100-surplus)*100-1e-8)/100));
+  if(pct<5-epsilon)return {label:'Poor',grade:'poor',note:gap(5)+' more to reach Fair (5%).'};
+  if(pct<10-epsilon)return {label:'Fair',grade:'fair',note:gap(10)+' more to reach Good (10%).'};
+  if(pct<16-epsilon)return {label:'Good',grade:'good',note:gap(16)+' more to reach Excellent (16%).'};
+  return {label:'Excellent',grade:'excellent',note:'At or above the 16% surplus target.'};
+ }
+ function renderSurplusRating(paycheck,surplus){
+  const rating=surplusRating(paycheck,surplus),grade=$('homeSurplusGrade');
+  grade.textContent=rating.label;grade.dataset.grade=rating.grade;
+  $('homeSurplusRatingNote').textContent=rating.note;
+ }
  function render(){
   $('userName').value=typeof settings.userName==='string'?settings.userName:'';
   renderProfileIdentity();
@@ -1569,6 +1615,7 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
   $('spendingTitle').textContent=period==='year'?'Yearly Spending':period==='biweekly'?'Bi-Weekly Spending':period==='week'?'Weekly Spending':'Monthly Spending';
   const salary=committedSalary(),salaryRecord=arr.find(t=>t.id===settings.salaryTransactionIds?.[settings.activeScenarioId]&&t.type==='income'&&t.salarySnapshot),netIncome=paycheckForPeriod(salary,factor),cashFlow=netCashFlowForPeriod(salary,factor);
   $('balance').textContent=money(cashFlow);
+  renderSurplusRating(netIncome,cashFlow);
   $('income').textContent=money(netIncome);$('expenses').textContent=money(homeExpenses);$('homeSavings').textContent=money(manualSavings);
   renderAllocation('homeAllocation','Paycheck allocation',[['Expenses',homeExpenses,'essential'],['Savings',manualSavings,'savings'],['Surplus',cashFlow,'surplus']],netIncome,'Paycheck',{cashFlow:true});
   $('spentCenter').textContent=homeExpenses>=1000?`$${(homeExpenses/1000).toFixed(1)}k`:money(homeExpenses);
@@ -1819,7 +1866,7 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
   delta.textContent=ready&&draftValid&&!synced?(cents>0?'+':cents<0?'−':'')+money(Math.abs(cents)/100):'';
   delta.dataset.state=cents<0?'negative':cents>0?'positive':'neutral';
  }
- function renderSalary(){const draft=calculateSalary();const draftScale=(Number($('salaryPeriods').value)||0)*(periodFactor(period));$('draftPeriod').textContent=({week:'Weekly',biweekly:'Bi-Weekly',month:'Monthly',year:'Yearly'})[period];$('draftGross').textContent=money(draft.gross*draftScale);$('draftNet').textContent=money(draft.net*draftScale);const v=committedSalary(),factor=periodFactor(period),periods=v.periods,scale=periods*factor,label=period==='year'?'year':period==='biweekly'?'bi-week':period==='week'?'week':'month';$('salaryResults').innerHTML=`<div class="stat pay-line"><small>Gross pay</small><strong>${money(v.gross*scale)}</strong></div><div class="stat pay-line pay-deduction"><small>Taxes</small><strong>− ${money(v.taxes*scale)}</strong></div><div class="stat pay-line pay-deduction"><small>401(k) deduction</small><strong>− ${money(v.contribution*scale)}</strong></div>${v.reimbursement?`<div class="stat pay-line"><small>Reimbursements</small><strong>${money(v.reimbursement*scale)}</strong></div>`:''}<div class="stat pay-line pay-total"><small>Paycheck</small><strong>${money(paycheckForPeriod(v,factor))}</strong></div><div class="stat pay-line pay-deduction"><small>Savings contributions</small><strong>− ${money(savingsExpenses()*factor)}</strong></div><div class="stat pay-line pay-total"><small>Available to spend</small><strong>${money(takeHomeForPeriod(v,factor))}</strong></div><div class="stat pay-line pay-match"><small>Employer 401(k) match</small><strong>${money(v.match*scale)}</strong><span>Additional retirement compensation, not spendable income.</span></div>`; const reimbursements=(Number.isFinite(v.reimbursement)?v.reimbursement:0)*scale;renderAllocation('salaryAllocation','Gross pay allocation',[['Taxes',v.taxes*scale,'taxes'],['401(k)',v.contribution*scale,'401k'],['Savings',savingsExpenses()*factor,'savings'],['Available to spend',takeHomeForPeriod(v,factor),'surplus']],v.gross*scale+reimbursements,reimbursements?'Gross pay + reimbursements':'Gross pay',{cashFlow:true,note:reimbursements?'Includes '+money(reimbursements)+' in reimbursements. Employer match is excluded.':''}); const bonus=Number(annualBonus()?.amount)||0;$('previewBonus').textContent=money(bonus);$('bonusMonthlyEquivalent').textContent='Monthly equivalent: '+money(bonus/12);renderSalaryApplication(draft,v);return v}
+ function renderSalary(){const draft=calculateSalary();const draftScale=(Number($('salaryPeriods').value)||0)*(periodFactor(period));$('draftPeriod').textContent=({week:'Weekly',biweekly:'Bi-Weekly',month:'Monthly',year:'Yearly'})[period];$('draftGross').textContent=money(draft.gross*draftScale);$('draftNet').textContent=money(draft.net*draftScale);const v=committedSalary(),factor=periodFactor(period),periods=v.periods,scale=periods*factor,label=period==='year'?'year':period==='biweekly'?'bi-week':period==='week'?'week':'month';$('salaryResults').innerHTML=`<div class="stat pay-line"><small>Gross pay</small><strong>${money(v.gross*scale)}</strong></div><div class="stat pay-line pay-deduction"><small>Taxes</small><strong>− ${money(v.taxes*scale)}</strong></div><div class="stat pay-line pay-deduction"><small>401(k) deduction</small><strong>− ${money(v.contribution*scale)}</strong></div>${v.reimbursement?`<div class="stat pay-line"><small>Reimbursements</small><strong>${money(v.reimbursement*scale)}</strong></div>`:''}<div class="stat pay-line pay-total"><small>Paycheck</small><strong>${money(paycheckForPeriod(v,factor))}</strong></div><div class="stat pay-line pay-deduction"><small>Savings contributions</small><strong>− ${money(savingsExpenses()*factor)}</strong></div><div class="stat pay-line pay-total"><small>Available to spend</small><strong>${money(takeHomeForPeriod(v,factor))}</strong></div><div class="stat pay-line pay-match"><small>Employer 401(k) match</small><strong>${money(v.match*scale)}</strong><span>Retirement compensation (not spendable income).</span></div>`; const reimbursements=(Number.isFinite(v.reimbursement)?v.reimbursement:0)*scale;renderAllocation('salaryAllocation','Gross pay allocation',[['Taxes',v.taxes*scale,'taxes'],['401(k)',v.contribution*scale,'401k'],['Savings',savingsExpenses()*factor,'savings'],['Available to spend',takeHomeForPeriod(v,factor),'surplus']],v.gross*scale+reimbursements,reimbursements?'Gross pay + reimbursements':'Gross pay',{cashFlow:true,note:reimbursements?'Includes '+money(reimbursements)+' in reimbursements. Employer match is excluded.':''}); const bonus=Number(annualBonus()?.amount)||0;$('previewBonus').textContent=money(bonus);$('bonusMonthlyEquivalent').textContent='Monthly equivalent: '+money(bonus/12);renderSalaryApplication(draft,v);return v}
  async function saveSalary(){const v=calculateSalary();if(!Number.isFinite(v.monthly)||v.monthly<=0){alert('Enter a salary that produces a positive monthly take-home amount.');return}const previous=settings.salaryTransactionIds?.[settings.activeScenarioId],existing=transactions.find(t=>t.id===previous)||transactions.find(t=>(t.scenarioId||'default')===settings.activeScenarioId&&t.type==='income'&&t.category==='Salary'&&!t.annualSalaryBonus),item={id:existing?.id||globalThis.crypto?.randomUUID?.()||`salary-${Date.now()}`,type:'income',title:'Monthly net salary',amount:Math.round(v.monthly*100)/100,frequency:'month',date:iso(new Date()),category:'Salary',scenarioId:settings.activeScenarioId,salarySnapshot:{...v,periods:Math.max(0,Number($('salaryPeriods').value)||0),bonus:Math.max(0,Number($('salaryBonus').value)||0)}};try{await putRecord('transactions',item);if(existing)Object.assign(existing,item);else transactions.push(item);settings.salaryTransactionIds=settings.salaryTransactionIds||{};settings.salaryTransactionIds[settings.activeScenarioId]=item.id;await persistSetting('salaryTransactionIds',settings.salaryTransactionIds);render();alert('Monthly net salary saved to this budget version.')}catch(e){alert('Could not save salary: '+e.message)}}
  salaryFields.forEach(id=>$(id).addEventListener('input',()=>{renderSalary();renderBudget();settings.salaryByScenario=settings.salaryByScenario||{};settings.salaryByScenario[settings.activeScenarioId]=salaryInputs();persistSetting('salaryByScenario',settings.salaryByScenario).catch(e=>console.error(e))}));
  $('saveSalary').addEventListener('click',saveSalary);
