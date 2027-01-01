@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.68 — Personal Budget</title>
+<title>UAF 1.2.00 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -992,6 +992,71 @@ html.uaf-standalone-mode{--uaf-nominal-dashboard-height:556px}
 #accumulatedBalanceCard.allocation-expanded .allocation-legend{gap:10px}
 #accumulatedBalanceCard #accumulatedDetails{margin-top:10px;padding-top:8px}
 </style>
+<style>
+/* UAF 1.2.00: approved floating pill navigation, based on UAF 1.1.68.
+   Keep the top edge of the navigation at the baseline 84px + safe area. */
+body > .bottom-nav{
+  width:min(calc(100% - 28px),452px);
+  height:72px;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  border:1px solid rgba(139,154,178,.27);
+  border-radius:36px;
+  padding:5px;
+  column-gap:3px;
+  background:#151a23;
+  background:rgba(21,26,35,.94);
+  box-shadow:0 8px 28px rgba(0,0,0,.42);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+}
+body > .bottom-nav .nav-item{border-radius:29px;min-width:0;height:100%;gap:4px;padding:4px 1px;touch-action:manipulation}
+body > .bottom-nav .nav-item.active{background:rgba(151,177,216,.13)}
+body > .bottom-nav .nav-item:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+html.light-theme body > .bottom-nav{background:#f7f9fc;background:rgba(250,251,253,.94);border-color:rgba(80,99,126,.20);box-shadow:0 7px 23px rgba(35,48,72,.16)}
+html.light-theme body > .bottom-nav .nav-item.active{background:rgba(65,107,165,.12)}
+@media(min-width:700px){body > .bottom-nav{bottom:calc(40px + env(safe-area-inset-bottom))}}
+@media(max-width:340px){body > .bottom-nav{width:calc(100% - 16px);column-gap:1px;padding:4px}body > .bottom-nav .nav-item{font-size:9px}}
+/* UAF 1.2.00: approved fixed, non-interactive gradient behind the pill. */
+body::after{
+  content:"";
+  position:fixed;
+  z-index:3;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:0;
+  width:min(100%,480px);
+  height:calc(124px + env(safe-area-inset-bottom));
+  background:linear-gradient(to bottom,rgba(11,13,17,0) 0, #0b0d11 40px, #0b0d11 100%);
+  pointer-events:none;
+}
+html.light-theme body::after{
+  background:linear-gradient(to bottom,rgba(245,246,248,0) 0, #f5f6f8 40px, #f5f6f8 100%);
+}
+body.uaf-startup-active:not(.uaf-startup-revealing)::after{visibility:hidden}
+@media(min-width:700px){body::after{bottom:28px;border-radius:0 0 34px 34px}}
+/* Mobile browser only: extend the opaque tail without moving its fade start.
+   A solid bottom edge also gives Safari a color to sample for its toolbar area. */
+.uaf-browser-fade-edge{display:none}
+@media (display-mode:browser) and (max-width:699px){
+  html:not(.uaf-standalone-mode) body::after{
+    bottom:-100px;
+    height:calc(224px + env(safe-area-inset-bottom));
+  }
+  html:not(.uaf-standalone-mode) .uaf-browser-fade-edge{
+    display:block;
+    position:fixed;
+    z-index:4;
+    bottom:0;
+    left:0;
+    right:0;
+    height:calc(12px + env(safe-area-inset-bottom));
+    background-color:#0b0d11;
+    pointer-events:none;
+  }
+  html.light-theme:not(.uaf-standalone-mode) .uaf-browser-fade-edge{background-color:#f5f6f8}
+  html:not(.uaf-standalone-mode) body.uaf-startup-active:not(.uaf-startup-revealing) .uaf-browser-fade-edge{visibility:hidden}
+}
+</style>
 <script>
 /* iOS Home Screen fallback; presentation only. */
 if(window.navigator.standalone===true)document.documentElement.classList.add('uaf-standalone-mode');
@@ -1276,13 +1341,14 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Profile type</dt><dd id="profileTypeStatus">Checking…</dd></div><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.68</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Profile type</dt><dd id="profileTypeStatus">Checking…</dd></div><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.2.00</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear profile financial data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
     <footer class="uaf-profile-copyright">© 2026 Luis Cruz · Personal Tool</footer>
   </section>
 </main>
+<div class="uaf-browser-fade-edge" aria-hidden="true"></div>
 <nav class="bottom-nav" aria-label="Main navigation" inert aria-hidden="true">
   <button class="nav-item active" data-view="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg><span>HOME</span></button>
   <button class="nav-item" data-view="income" type="button"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 9h2M17 15h2"/></svg><span>INCOME</span></button>
