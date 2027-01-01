@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.67 — Personal Budget</title>
+<title>UAF 1.1.68 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -1166,11 +1166,11 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
       <div class="wealth-values"><div><small>Total assets</small><strong id="netWorthAssets">—</strong></div><div><small>Total liabilities</small><strong id="netWorthDebts">—</strong></div></div>
       <p class="health-note">Net worth = what you own − what you owe. Savings and retirement balances are included automatically. Credit limits are not debts.</p><p class="health-note" id="netWorthRateNote">Savings rate = (recorded savings + employee/employer 401(k) contributions) ÷ (paycheck + employee/employer 401(k) contributions) × 100. Excludes unallocated surplus. 20% is a flexible budgeting benchmark.</p>
       <details id="netWorthDetails" class="wealth-editor"><summary>Edit other assets &amp; liabilities</summary>
-        <p class="health-note">Active budget version only. Other assets are optional; add only values not already counted in UAF. Liabilities are outstanding balances, not monthly payments. Save empty lists to confirm none.</p>
-        <form id="netWorthForm">
+        <p class="health-note">Active budget version only. Tracked savings and retirement balances are already included. Other assets are optional; add only values not already counted in UAF. Liabilities are outstanding balances, not monthly payments. Save with no liabilities to confirm none.</p>
+        <form id="netWorthForm" novalidate>
           <div class="named-record-editor"><h3>Other assets (optional)</h3><div id="netWorthOtherRows"></div><button type="button" class="wealth-add" data-add-named="netWorthOtherRows">+ Add asset</button></div>
           <div class="named-record-editor"><h3>Outstanding liabilities</h3><div id="netWorthDebtRows"></div><button type="button" class="wealth-add" data-add-named="netWorthDebtRows">+ Add liability</button></div>
-          <button class="save-btn" type="submit" id="netWorthSave">Save net worth inputs</button>
+          <p id="netWorthFormError" class="health-note" role="alert" hidden style="color:var(--red)"></p><button class="save-btn" type="submit" id="netWorthSave">Save net worth inputs</button>
         </form>
       </details><p class="health-note">UAF equity guide (net worth ÷ assets): ≥50% excellent, ≥25% good, 0–&lt;25% fair, negative bad. This is not a universal financial-health score.</p><div class="named-record-summary" id="netWorthRecords"></div></div>
     </section>
@@ -1276,7 +1276,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Profile type</dt><dd id="profileTypeStatus">Checking…</dd></div><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.67</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Profile type</dt><dd id="profileTypeStatus">Checking…</dd></div><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.68</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear profile financial data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
@@ -2310,7 +2310,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   let saved=false;setCustomRetirementBusy(true);try{saved=await saveRetirement(retirementAccounts().filter(a=>!(a.customAccount===true&&a.id===customRetirementEdit)))}finally{setCustomRetirementBusy(false)}
   if(saved)closeCustomRetirement();
  });
- function renderRetirement(){updateRunway();const accounts=retirementAccounts(),{savings,cd:cds,'401k':k,ira}=retirementTotals(accounts);$('retirementSavings').textContent=money(savings+cds);$('retirementPension').textContent=money(k+ira);$('accumulatedBalanceTotal').textContent=money(savings+cds+k+ira);renderAllocation('balanceAllocation','Balance allocation',[['Savings accounts',savings,'savings'],['Certificates of Deposit',cds,'cd'],['401(k)',k,'401k'],['IRAs',ira,'ira']],savings+cds+k+ira,'Total balance',{amounts:true});renderRetirementSlots(accounts);renderCustomRetirement(accounts);renderNetWorth(savings+cds+k+ira);if(!$('retirementModal').classList.contains('show'))return;const info=retirementSlotInfo(retirementKind,accounts),list=info.list;$('retirementTitle').textContent=info.name;$('retirementTotal').textContent=money(info.total);$('retirementList').replaceChildren();for(const a of list){const row=document.createElement('div');row.className='retirement-account';const info=document.createElement('div');const name=document.createElement('strong');name.textContent=retirementDisplayName(a);const amount=document.createElement('div');amount.textContent=money(a.balance)+' · '+(customRetirementTypes[retirementCategory(a)]?.[0]||'Account');info.append(name,amount);const actions=document.createElement('div');for(const action of ['Edit','Delete']){const b=document.createElement('button');b.type='button';b.textContent=action;b.addEventListener('click',async()=>{if(action==='Edit'){editRetirementAccount(a)}else if(confirm('Delete this account?')){await saveRetirement(retirementAccounts().filter(x=>x.id!==a.id));resetRetirementForm()}});actions.append(b)}row.append(info,actions);$('retirementList').append(row)}if(!list.length)$('retirementList').textContent='No accounts yet.';}
+ function renderRetirement(){renderNetWorth();updateRunway();const accounts=retirementAccounts(),{savings,cd:cds,'401k':k,ira}=retirementTotals(accounts);$('retirementSavings').textContent=money(savings+cds);$('retirementPension').textContent=money(k+ira);$('accumulatedBalanceTotal').textContent=money(savings+cds+k+ira);renderAllocation('balanceAllocation','Balance allocation',[['Savings accounts',savings,'savings'],['Certificates of Deposit',cds,'cd'],['401(k)',k,'401k'],['IRAs',ira,'ira']],savings+cds+k+ira,'Total balance',{amounts:true});renderRetirementSlots(accounts);renderCustomRetirement(accounts);if(!$('retirementModal').classList.contains('show'))return;const info=retirementSlotInfo(retirementKind,accounts),list=info.list;$('retirementTitle').textContent=info.name;$('retirementTotal').textContent=money(info.total);$('retirementList').replaceChildren();for(const a of list){const row=document.createElement('div');row.className='retirement-account';const info=document.createElement('div');const name=document.createElement('strong');name.textContent=retirementDisplayName(a);const amount=document.createElement('div');amount.textContent=money(a.balance)+' · '+(customRetirementTypes[retirementCategory(a)]?.[0]||'Account');info.append(name,amount);const actions=document.createElement('div');for(const action of ['Edit','Delete']){const b=document.createElement('button');b.type='button';b.textContent=action;b.addEventListener('click',async()=>{if(action==='Edit'){editRetirementAccount(a)}else if(confirm('Delete this account?')){await saveRetirement(retirementAccounts().filter(x=>x.id!==a.id));resetRetirementForm()}});actions.append(b)}row.append(info,actions);$('retirementList').append(row)}if(!list.length)$('retirementList').textContent='No accounts yet.';}
  function editRetirementAccount(a,focus=true){retirementEdit=a.id;$('retirementName').value=retirementDisplayName(a);$('retirementBalance').value=String(a.balance);$('retirementType').value=retirementCategory(a)||retirementSlotDefaultType(retirementKind);$('retirementFormTitle').textContent='Edit account';$('retirementCancel').hidden=false;if(focus)$('retirementName').focus()}
  function resetRetirementForm(){retirementEdit=null;$('retirementForm').reset();$('retirementName').value=retirementLabels[retirementKind];$('retirementType').value=retirementSlotDefaultType(retirementKind);$('retirementFormTitle').textContent='Add account';$('retirementCancel').hidden=true;}
  async function saveRetirement(accounts){const next={...settings.retirementByScenario,[settings.activeScenarioId]:accounts};try{await putRecord('settings',{key:'retirementByScenario',value:next});settings.retirementByScenario=next;renderRetirement();return true}catch(e){alert('Could not save account: '+e.message);return false}}
@@ -2665,10 +2665,11 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   return row;
  }
  function showNamedRows(id,records){$(id).replaceChildren();records.forEach(r=>appendNamedRow(id,r))}
- function readNamedRows(id){
+ function readNamedRows(id,skipBlank=false){
   const rows=[];
   for(const row of $(id).children){
    const name=row.querySelector('.named-name'),amount=row.querySelector('.named-amount');
+   if(skipBlank&&!name.value.trim()&&!amount.value.trim()&&!amount.validity?.badInput)continue;
    if(!name.reportValidity()||!amount.reportValidity())return null;
    const cents=readWealthCents(amount.value);
    if(!name.value.trim()||cents===null)return null;
@@ -2677,9 +2678,9 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   return validNamedRecords(rows)?rows:null;
  }
  document.querySelectorAll('[data-add-named]').forEach(b=>b.addEventListener('click',()=>appendNamedRow(b.dataset.addNamed).querySelector('input').focus()));
- function renderWorthRecords(entry){
+ function renderWorthRecords(entry,tracked){
   const groups=[['Other assets',worthRecords(entry,'assets','other','Other assets (existing)')],['Outstanding liabilities',worthRecords(entry,'liabilities','debt','Outstanding liabilities (existing)')]];
-  $('netWorthRecords').innerHTML=groups.map(([label,rows])=>'<h3>'+label+'</h3>'+(rows.map(r=>'<div class="record-line"><span>'+escapeHtml(r.name)+'</span><strong>'+money(r.cents/100)+'</strong></div>').join('')||'<div>'+ (entry?'None recorded':'Not confirmed') +'</div>')).join('');
+  $('netWorthRecords').innerHTML='<h3>Automatically tracked assets</h3><div class="record-line"><span>Savings &amp; retirement balances</span><strong>'+(tracked===null?'—':money(tracked/100))+'</strong></div>'+groups.map(([label,rows])=>'<h3>'+label+'</h3>'+(rows.map(r=>'<div class="record-line"><span>'+escapeHtml(r.name)+'</span><strong>'+money(r.cents/100)+'</strong></div>').join('')||'<div>'+ (entry||label==='Other assets'?'None recorded':'Not confirmed') +'</div>')).join('');
  }
  function validNetWorthMap(x){return !!x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>!['__proto__','prototype','constructor'].includes(k)&&validNetWorthEntry(x[k]))}
  function netWorthEntry(){const x=settings.netWorthByScenario?.[settings.activeScenarioId];return validNetWorthEntry(x)?x:null}
@@ -2696,25 +2697,57 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   $('netWorthSavingsRate').textContent=Number.isFinite(rate)?rate.toFixed(1)+'%':'—';
   $('netWorthSavingsRate').setAttribute('aria-label',Number.isFinite(rate)?'Savings rate '+rate.toFixed(1)+' percent':'Savings rate unavailable; save a salary statement');
  }
- function renderNetWorth(tracked){
+ // Net worth uses exactly the account classifications feeding Total accumulated
+ // balance. Sum stored balances in cents; never include contributions or limits.
+ function trackedNetWorthCents(){
+  let total=0;
+  for(const account of retirementAccounts()){
+   if(!['savings','401k','ira','cd'].includes(retirementCategory(account)))continue;
+   const balance=Number(account.balance),cents=Math.round(balance*100);
+   if(!Number.isFinite(balance)||balance<0||!Number.isSafeInteger(cents))return null;
+   total+=cents;if(!Number.isSafeInteger(total))return null;
+  }
+  return total;
+ }
+ function netWorthState(){
+  const tracked=trackedNetWorthCents(),raw=settings.netWorthByScenario?.[settings.activeScenarioId],entry=netWorthEntry(),invalid=raw!==undefined&&!entry;
+  const assets=tracked===null?null:tracked+(entry?.other||0),debt=entry?entry.debt:null;
+  const validAssets=assets!==null&&Number.isSafeInteger(assets),provisional=validAssets&&!entry&&!invalid;
+  const total=validAssets&&!invalid?assets-(debt??0):null;
+  const validTotal=total!==null&&Number.isSafeInteger(total);
+  return {tracked,entry,invalid,assets:validAssets?assets:null,debt,total:validTotal?total:null,provisional};
+ }
+ function netWorthFormError(message=''){const el=$('netWorthFormError');el.textContent=message;el.hidden=!message}
+ function renderNetWorth(){
+  // Paint the actual Net Worth output directly; presentation elsewhere cannot
+  // prevent a successful save from updating it.
+  const {tracked,entry,invalid,assets,debt,total,provisional}=netWorthState();
+  $('netWorthAssets').textContent=assets===null?'—':money(assets/100)+(invalid?' tracked':'');
+  $('netWorthDebts').textContent=debt===null?'—':money(debt/100);
+  $('netWorthTotal').textContent=total===null?'—':money(total/100);$('netWorthTotal').dataset.negative=String(total!==null&&total<0);
+  const denom=total!==null?assets+(debt??0):0;
+  $('netWorthAssetBar').style.width=(denom?assets/denom*100:0)+'%';$('netWorthDebtBar').style.width=(denom?(debt??0)/denom*100:0)+'%';
+  const rating=total!==null&&entry?worthRating(assets,debt):'unrated';
+  healthText('netWorthHealth',rating,invalid?'Not rated · review saved net worth inputs':assets===null?'Not rated · review saved account balances':provisional?'Provisional · confirm liabilities (or none)':rating==='unrated'?'Not rated · no assets or debts recorded':healthNames[rating]+' · '+(assets>0?(total/assets*100).toFixed(1)+'% equity':'liabilities exceed assets'));
+  renderWorthRecords(entry,tracked);
+  if(worthFormScenario!==settings.activeScenarioId||worthFormEntry!==entry){worthFormScenario=settings.activeScenarioId;worthFormEntry=entry;showNamedRows('netWorthOtherRows',worthRecords(entry,'assets','other','Other assets (existing)'));showNamedRows('netWorthDebtRows',worthRecords(entry,'liabilities','debt','Outstanding liabilities (existing)'));netWorthFormError()}
   renderNetWorthSavingsRate();
-  const entry=netWorthEntry(),valid=Number.isFinite(tracked)&&tracked>=0&&Number.isSafeInteger(Math.round(tracked*100))&&retirementAccounts().every(a=>Number.isFinite(Number(a.balance))&&Number(a.balance)>=0),known=valid?Math.round(tracked*100):0;
-  const assets=entry&&valid?known+entry.other:null,debt=entry?entry.debt:null,has=assets!==null&&Number.isSafeInteger(assets);
-  $('netWorthAssets').textContent=has?money(assets/100):valid?money(known/100)+' tracked':'—';$('netWorthDebts').textContent=debt!==null?money(debt/100):'—';
-  $('netWorthTotal').textContent=has?money((assets-debt)/100):'—';$('netWorthTotal').dataset.negative=String(has&&assets<debt);
-  const denom=has?assets+debt:0;$('netWorthAssetBar').style.width=(denom?assets/denom*100:0)+'%';$('netWorthDebtBar').style.width=(denom?debt/denom*100:0)+'%';
-  const rating=has?worthRating(assets,debt):'unrated';
-  healthText('netWorthHealth',rating,rating==='unrated'?(!valid?'Not rated · review saved account balances':entry?'Not rated · no assets or debts recorded':'Not rated · confirm other assets and debts'):healthNames[rating]+' · '+(assets>0?((assets-debt)/assets*100).toFixed(1)+'% equity':'liabilities exceed assets'));
-  renderWorthRecords(entry);
-  if(worthFormScenario!==settings.activeScenarioId||worthFormEntry!==entry){worthFormScenario=settings.activeScenarioId;worthFormEntry=entry;showNamedRows('netWorthOtherRows',worthRecords(entry,'assets','other','Other assets (existing)'));showNamedRows('netWorthDebtRows',worthRecords(entry,'liabilities','debt','Outstanding liabilities (existing)'))}
  }
  $('netWorthForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!db||worthBusy)return;
-  const assets=readNamedRows('netWorthOtherRows'),liabilities=readNamedRows('netWorthDebtRows');if(!assets||!liabilities){alert('Enter a name and valid non-negative amount for each record, or remove unused rows.');return}
+  netWorthFormError();
+  const assets=readNamedRows('netWorthOtherRows',true),liabilities=readNamedRows('netWorthDebtRows',true);
+  if(!assets||!liabilities){netWorthFormError('Complete each entered record with a name and valid non-negative amount, or remove it. Other assets may be left empty.');return}
   const other=namedTotal(assets),debt=namedTotal(liabilities),scenario=settings.activeScenarioId,next={...settings.netWorthByScenario,[scenario]:{other,debt,assets,liabilities}};
-  if(!validNetWorthMap(next))return;
+  if(!validNetWorthMap(next)){netWorthFormError('Could not save these inputs. Review the amounts and saved net worth records for your budget versions.');return}
   worthBusy=true;$('netWorthSave').disabled=true;
-  try{await putRecord('settings',{key:'netWorthByScenario',value:next});settings.netWorthByScenario=next;renderRetirement();$('netWorthDetails').open=false}catch(err){alert('Could not save net worth: '+err.message)}finally{worthBusy=false;$('netWorthSave').disabled=false}
+  try{
+   await putRecord('settings',{key:'netWorthByScenario',value:next});
+   settings.netWorthByScenario=next;
+   renderNetWorth();
+   $('netWorthDetails').open=false;
+  }catch(err){netWorthFormError('Could not update net worth: '+err.message)}
+  finally{worthBusy=false;$('netWorthSave').disabled=false}
  });
  // Shared manually tracked goals: never treated as additional assets or expenses.
  function validGoal(x){return !!x&&typeof x.id==='string'&&x.id.length>0&&typeof x.name==='string'&&x.name.trim().length>0&&x.name.length<=80&&validWealthCents(x.target)&&x.target>0&&validWealthCents(x.saved)&&typeof x.color==='string'&&/^#[0-9a-f]{6}$/i.test(x.color)}
