@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.65 — Personal Budget</title>
+<title>UAF 1.1.66 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -1276,7 +1276,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.65</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.66</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
@@ -2054,8 +2054,8 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   requireBackupCrypto();
   backupPasswordMode=mode;const creating=mode==='export';$('backupPasswordForm').reset();
   $('backupPasswordTitle').textContent=creating?'Encrypt backup':'Unlock backup';
-  $('backupPasswordHelp').textContent=creating?'Choose a strong password of at least 12 characters. You will need it to restore this file. UAF does not save it.':'Enter the password used when this backup was exported.';
-  $('backupConfirmField').hidden=!creating;$('backupConfirmPassword').required=creating;$('backupPassword').minLength=creating?12:1;
+  $('backupPasswordHelp').textContent=creating?'Choose a strong password of at least 8 characters. You will need it to restore this file. UAF does not save it.':'Enter the password used when this backup was exported.';
+  $('backupConfirmField').hidden=!creating;$('backupConfirmPassword').required=creating;$('backupPassword').minLength=creating?8:1;
   $('backupPasswordSubmit').textContent=creating?'Encrypt and export':'Unlock backup';$('backupPasswordError').hidden=true;
   $('backupPasswordModal').classList.add('show');$('backupPassword').focus();
   return new Promise(resolve=>{backupPasswordResolve=resolve});
@@ -2065,7 +2065,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   const resolve=backupPasswordResolve;backupPasswordResolve=null;const trigger=backupPasswordMode==='export'?'exportBackup':'importBackup';backupPasswordMode='';$('backupPasswordForm').reset();$('backupPasswordModal').classList.remove('show');$(trigger).focus();resolve(password);
  }
  $('backupPasswordForm').addEventListener('submit',e=>{e.preventDefault();const pw=$('backupPassword').value,creating=backupPasswordMode==='export';
-  if(!pw||creating&&(pw.length<12||pw!==$('backupConfirmPassword').value)){$('backupPasswordError').textContent='Use at least 12 characters and make sure both passwords match.';$('backupPasswordError').hidden=false;return}
+  if(!pw||creating&&(pw.length<8||pw!==$('backupConfirmPassword').value)){$('backupPasswordError').textContent='Use at least 8 characters and make sure both passwords match.';$('backupPasswordError').hidden=false;return}
   finishBackupPassword(pw);
  });
  $('backupPasswordClose').addEventListener('click',()=>finishBackupPassword(null));
