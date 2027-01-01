@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.66 — Personal Budget</title>
+<title>UAF 1.1.67 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -1236,7 +1236,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
     <section class="card profile-identity-card" aria-label="Personal profile">
       <div class="profile-identity-row">
         <div class="profile-avatar" id="profileInitials" aria-hidden="true">U</div>
-        <div class="profile-identity-text"><h2 id="profileDisplayName">User</h2><p class="profile-identity-caption">Personal profile</p></div>
+        <div class="profile-identity-text"><h2 id="profileDisplayName">User</h2><p class="profile-identity-caption" id="profileIdentityCaption">Personal profile</p></div>
         <button type="button" id="profileEditName" class="profile-edit-button" aria-label="Edit profile name" aria-expanded="false" aria-controls="userProfileForm"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16z"/></svg></button>
       </div>
       <form id="userProfileForm" hidden>
@@ -1272,14 +1272,14 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
       <button class="profile-action-row" id="exportBackup" type="button" aria-label="Export encrypted backup (.json)"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Export encrypted backup</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="profile-action-row" id="importBackup" type="button" aria-label="Import backup (.json)"><svg class="profile-icon profile-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>Import backup</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       <input type="file" id="backupFile" accept="application/json,.json" hidden>
-      <p class="subtle">New exports are password-encrypted. Keep your password safe; it cannot be recovered. Older unencrypted UAF backups can still be imported.</p>
+      <p class="subtle">Backups include this personal profile and its financial records. New exports are password-encrypted. Keep your password safe; it cannot be recovered. Older UAF backups can still be imported.</p>
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.66</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Profile type</dt><dd id="profileTypeStatus">Checking…</dd></div><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.67</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
-    <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
+    <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear profile financial data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
     <footer class="uaf-profile-copyright">© 2026 Luis Cruz · Personal Tool</footer>
   </section>
 </main>
@@ -1534,10 +1534,64 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  const salaryFields=['salaryRate','salaryHours','salaryBonus','salaryPeriods','salary401kMode','salary401k','salarySocial','salaryMedicare','salaryIncomeTax','salaryOtherTax','salaryReimburse','salaryMatch'];
 
  function structuredCloneSafe(value){return JSON.parse(JSON.stringify(value))}
- function openDatabase(){
+ // 1.1.67: one persistent owner per database. The original database and schema
+ // remain intact; the identity is metadata in the existing settings store.
+ const PROFILE_IDENTITY_KEY='profileIdentity',PROFILE_IDENTITY_SCHEMA=1;
+ function validProfileIdentity(identity){
+  return !!identity&&typeof identity==='object'&&!Array.isArray(identity)&&identity.schemaVersion===PROFILE_IDENTITY_SCHEMA&&identity.type==='individual'&&typeof identity.id==='string'&&/^profile-[A-Za-z0-9_-]{16,100}$/.test(identity.id)&&typeof identity.createdAt==='string'&&Number.isFinite(Date.parse(identity.createdAt));
+ }
+ function createProfileIdentity(){
+  const id=globalThis.crypto?.randomUUID?.()||Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  return {schemaVersion:PROFILE_IDENTITY_SCHEMA,id:'profile-'+id,type:'individual',createdAt:new Date().toISOString()};
+ }
+ // Check and create in one read-write transaction. Simultaneous first opens
+ // must use the same ID, and the migration must not touch any financial store.
+ function ensureProfileIdentity(database){
+  return new Promise((resolve,reject)=>{
+   const tx=database.transaction('settings','readwrite'),store=tx.objectStore('settings'),request=store.get(PROFILE_IDENTITY_KEY);
+   let identity,migrationError;
+   request.onsuccess=()=>{
+    try{
+     const record=request.result;
+     if(record!==undefined){
+      if(!validProfileIdentity(record.value))throw new Error('Invalid local profile identity. Financial records have not been changed.');
+      identity=record.value;
+     }else{
+      identity=createProfileIdentity();store.add({key:PROFILE_IDENTITY_KEY,value:identity});
+     }
+    }catch(err){migrationError=err;tx.abort()}
+   };
+   tx.oncomplete=()=>resolve(identity);
+   tx.onerror=()=>reject(migrationError||tx.error||request.error||new Error('Could not read or save the profile identity.'));
+   tx.onabort=()=>reject(migrationError||tx.error||new Error('Profile identity migration was aborted.'));
+  });
+ }
+ // All settings, categories and transactions in this database belong to this
+ // descriptor. A future profile registry can point other IDs to separate DBs.
+ function activeProfile(){
+  const identity=settings[PROFILE_IDENTITY_KEY];
+  if(!validProfileIdentity(identity))return null;
+  const name=typeof settings.userName==='string'?settings.userName.trim():'';
+  return {...identity,name,databaseName:db?.name||DB_NAME};
+ }
+ function requireActiveProfile(){
+  const profile=activeProfile();if(!profile)throw new Error('The personal profile has not been initialized.');return profile;
+ }
+ function restoredProfileSettings(imported,current){
+  const identity=imported[PROFILE_IDENTITY_KEY];
+  if(Object.prototype.hasOwnProperty.call(imported,PROFILE_IDENTITY_KEY)&&!validProfileIdentity(identity))throw new Error('The backup contains an invalid or unsupported profile identity.');
+  if(!validProfileIdentity(current))throw new Error('The local profile has not been initialized.');
+  return {...imported,[PROFILE_IDENTITY_KEY]:structuredCloneSafe(identity||current)};
+ }
+ function clearedProfileSettings(current){
+  const identity=current[PROFILE_IDENTITY_KEY];
+  if(!validProfileIdentity(identity))throw new Error('The personal profile has not been initialized.');
+  return {openingBalance:DEFAULT_OPENING_BALANCE,currency:'USD',version:1,customCategoriesOnly:true,[PROFILE_IDENTITY_KEY]:structuredCloneSafe(identity),userName:typeof current.userName==='string'?current.userName:'',scenarios:[defaultScenario()],activeScenarioId:'default'};
+ }
+ function openDatabase(databaseName=DB_NAME){
   return new Promise((resolve,reject)=>{
    if(!('indexedDB' in window)){reject(new Error('IndexedDB is unavailable in this browser.'));return}
-   const request=indexedDB.open(DB_NAME,DB_VERSION);
+   const request=indexedDB.open(databaseName,DB_VERSION);
    request.onupgradeneeded=()=>{
     const database=request.result;
     if(!database.objectStoreNames.contains('transactions'))database.createObjectStore('transactions',{keyPath:'id'});
@@ -1582,6 +1636,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   categories=Object.fromEntries(storedCategories.map(({name,...value})=>[name,value]));
   if(storedSettings.length)storedSettings.forEach(({key,value})=>settings[key]=value);
   else await writeAll();
+  settings[PROFILE_IDENTITY_KEY]=await ensureProfileIdentity(db);
   if(!settings.customCategoriesOnly){resetLegacyCategories();await writeAll()}
   if(Object.keys(categories).some(n=>n.trim().toLowerCase()==='bills 2')){removeBills2();await writeAll()}
   if(categories['STREAMING & CTV']||transactions.some(t=>t.category==='STREAMING & CTV')){normalizeStreamingCategory();await writeAll()}
@@ -1658,7 +1713,9 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   $(id).innerHTML=`<div class="allocation-heading">${escapeHtml(title)}</div><p class="allocation-basis">${escapeHtml(description)}</p><div class="allocation-track" aria-hidden="true">${segments}</div><div class="allocation-legend${rows.length===3?' three':''}">${legend}</div>${note?`<p class="allocation-note${deficit?' shortfall':''}">${escapeHtml(note)}</p>`:''}`;
  }
  function renderProfileIdentity(){
-  const name=typeof settings.userName==='string'?settings.userName.trim():'';
+  const profile=activeProfile(),name=profile?.name||(typeof settings.userName==='string'?settings.userName.trim():'');
+  $('profileIdentityCaption').textContent=profile?'Personal profile · Active':'Personal profile';
+  $('profileTypeStatus').textContent=profile?'Individual':'Unavailable';
   const parts=name.split(/\s+/).filter(Boolean);
   const initials=parts.length?Array.from(parts[0])[0]+(parts.length>1?Array.from(parts[parts.length-1])[0]:''):'U';
   $('profileDisplayName').textContent=name||'User';
@@ -1831,7 +1888,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  $('categoryBars').addEventListener('click',e=>{const child=e.target.closest('[data-category-tx]');if(child){editStatsTransaction(monthTx().find(t=>t.id===child.dataset.categoryTx));return;}const toggle=e.target.closest('[data-toggle-category]');if(toggle){const key=JSON.stringify([settings.activeScenarioId,toggle.dataset.toggleCategory]),open=!expandedCategories.has(key);if(open)expandedCategories.add(key);else expandedCategories.delete(key);toggle.setAttribute('aria-expanded',String(open));toggle.querySelector('.category-chevron').textContent=open?'▾':'▸';toggle.closest('.category-row').querySelector('.category-children').hidden=!open;return;}const b=e.target.closest('[data-edit-category]');if(!b)return;const items=categoryItems(b.dataset.editCategory);if(items.length===1){editStatsTransaction(items[0]);return;}if(!items.length)return;const choice=prompt('Choose a transaction to edit (amount per original billing period):\n'+items.map((t,i)=>`${i+1}. ${t.title} — ${money(Number(t.amount))} / ${t.frequency||'month'}`).join('\n'),'1');if(choice===null)return;const i=Number(choice)-1;if(Number.isInteger(i)&&items[i])editStatsTransaction(items[i]);});
  $('profileEditName').addEventListener('click',()=>setProfileNameEditor($('userProfileForm').hidden));
  $('profileCancelName').addEventListener('click',()=>{$('userName').value=typeof settings.userName==='string'?settings.userName:'';setProfileNameEditor(false);$('profileEditName').focus();});
- $('userProfileForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('userName').value.trim();try{await putRecord('settings',{key:'userName',value:name});settings.userName=name;$('userName').value=name;renderProfileIdentity();setProfileNameEditor(false);$('profileEditName').focus();alert('Name saved locally.');}catch(err){alert('Could not save name: '+err.message);}});
+ $('userProfileForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('userName').value.trim();try{requireActiveProfile();await putRecord('settings',{key:'userName',value:name});settings.userName=name;$('userName').value=name;renderProfileIdentity();setProfileNameEditor(false);$('profileEditName').focus();alert('Name saved locally.');}catch(err){alert('Could not save name: '+err.message);}});
 
  function editBudgetExpense(row){
   const category=row.firstChild.textContent,items=monthTx().filter(t=>t.type==='expense'&&t.category===category);let item=items[0];
@@ -2075,7 +2132,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  async function exportBackup(){
   if(backupBusy||!db)return;setBackupBusy(true);
   try{
-   const password=await requestBackupPassword('export');if(password===null)return;
+   requireActiveProfile();const password=await requestBackupPassword('export');if(password===null)return;
    const exportedAt=new Date().toISOString(),payload=structuredCloneSafe({app:'UAF',formatVersion:1,exportedAt,transactions,categories,settings:{...settings,lastBackupExport:exportedAt}});
    const encrypted=await encryptUAFBackup(payload,password);
    downloadBlob(new Blob([JSON.stringify(encrypted,null,2)],{type:'application/json'}),'uaf-encrypted-backup-'+iso(new Date())+'.json');
@@ -2098,9 +2155,10 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'financialGoals')&&!validGoalList(parsed.settings.financialGoals))throw new Error('The backup contains invalid financial goals.');
    if(parsed.settings.scenarios!==undefined&&(!Array.isArray(parsed.settings.scenarios)||!parsed.settings.scenarios.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&(x.yearCode===undefined||validYearCode(x.yearCode))&&(x.yearSubtitle===undefined||validYearSubtitle(x.yearSubtitle)))||new Set(parsed.settings.scenarios.map(x=>x.id)).size!==parsed.settings.scenarios.length))throw new Error('The backup contains invalid budget versions.');
    if(parsed.settings.retirementByScenario!==undefined&&!validCustomRetirementMap(parsed.settings.retirementByScenario))throw new Error('The backup contains invalid account balances or custom accounts.');
-   if(!confirm('Import '+parsed.transactions.length+' transactions and replace ALL the data currently stored in this browser?'))return;
+   const active=requireActiveProfile(),restored=restoredProfileSettings(parsed.settings,settings[PROFILE_IDENTITY_KEY]),differentOwner=restored[PROFILE_IDENTITY_KEY].id!==active.id;
+   if(!confirm('Import '+parsed.transactions.length+' transactions and replace ALL the financial data and settings of the current personal profile?'+(differentOwner?' This backup has a different profile ID; its identity will be restored in place of the current one.':' The current profile ID will be retained.')))return;
    const previous={transactions,categories,settings};
-   transactions=parsed.transactions;categories={...structuredCloneSafe(defaultCategories),...parsed.categories};settings=parsed.settings;
+   transactions=parsed.transactions;categories={...structuredCloneSafe(defaultCategories),...parsed.categories};settings=restored;
    if(!settings.customCategoriesOnly)resetLegacyCategories();removeBills2();normalizeStreamingCategory();
    if(!Array.isArray(settings.scenarios)||!settings.scenarios.length)settings.scenarios=[defaultScenario()];
    if(!settings.scenarios.some(x=>x.id===settings.activeScenarioId))settings.activeScenarioId=settings.scenarios[0].id;
@@ -2160,7 +2218,14 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  $('backupFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{await importBackup(file)}catch(err){alert('Backup import failed: '+err.message)}finally{e.target.value=''}});
  $('newCategoryColor').addEventListener('change',previewCategoryColor);
  $('addCategory').addEventListener('click',addCustomCategory);$('newCategory').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomCategory()}});
- $('resetData').addEventListener('click',async()=>{if(confirm('Clear all local transactions, categories, credit cards, gift cards and rewards, financial snapshots, net worth inputs and financial goals? This cannot be undone without a backup.')){transactions=[];categories={};settings={openingBalance:DEFAULT_OPENING_BALANCE,currency:'USD',version:1,customCategoriesOnly:true};try{await writeAll();settings.scenarios=[defaultScenario()];settings.activeScenarioId='default';closeGoalEditor();closeGiftCardEditor();worthFormScenario=null;dtiFormScenario=null;$('netWorthDetails').open=false;refreshScenarios();loadSalary();fillCategories();render()}catch(e){alert('Reset failed: '+e.message)}}});
+ $('resetData').addEventListener('click',async()=>{
+  if(!db||backupBusy||!activeProfile())return;
+  if(!confirm('Clear all financial records, budget versions and settings for the current personal profile? Your profile identity and name will be retained. This cannot be undone without a backup.'))return;
+  const previous={transactions,categories,settings},next=clearedProfileSettings(settings);
+  transactions=[];categories={};settings=next;
+  try{await writeAll()}catch(e){transactions=previous.transactions;categories=previous.categories;settings=previous.settings;alert('Reset failed: '+e.message);return}
+  closeGoalEditor();closeGiftCardEditor();worthFormScenario=null;dtiFormScenario=null;$('netWorthDetails').open=false;refreshScenarios();loadSalary();fillCategories();render();
+ });
  window.addEventListener('beforeunload',()=>{if(db)db.close()});
 
  let retirementKind='savings-bppr',retirementEdit=null;
